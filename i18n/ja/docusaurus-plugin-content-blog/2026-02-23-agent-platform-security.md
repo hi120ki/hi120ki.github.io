@@ -208,15 +208,15 @@ AIエージェントに付与する権限は他の権限付与プロセスと同
 
 またAIエージェントは与えられた権限の中で実行可能なすべての処理を行うという前提に立ち、更新・削除といった操作によって影響を受けるリソースについては、リソースが復旧可能であることを確認する必要があります。特にナレッジ管理サービス・チケット管理サービスなどのサードパーティのサービスにおいてサービス自体の機能ではAIエージェントの行動の結果失われたデータが復旧できない場合もあります。この場合、AIエージェントが行動する前のリソースの状態を別途保持する必要があります。
 
-そして外部へのメール送信などそもそも復旧ができないような行動についてはHuman-in-the-Loopを実装し、人間の確認作業を強制することが求められます。またソースコードレポジトリなど変更が間接的に運営サービスに影響しうる場合、レポジトリにBranch Rulesetを設定しデフォルトブランチへの直接変更を防止し、PRレビューを必須化することも必要です。
+そして外部へのメール送信などそもそも復旧ができないような行動についてはHuman-in-the-Loopを実装し、人間の確認作業を強制することが求められます。またソースコードレポジトリなど変更が間接的に運営サービスに影響しうる場合、レポジトリにBranch Rulesetを設定しデフォルトブランチへの直接変更を防止し、PRレビューを必須化することも必要です(レポジトリ単位でRulesetを適用する設計は[GitHub Custom Property Based Security Controls](https://hi120ki.github.io/docs/github-security/custom-property-security-controls/)にまとめています)。
 
 ### 3.2 認証情報の短期化
 
 ナレッジ管理サービス・チケット管理サービス・ソースコードレポジトリ等へのアクセスには多くの場合APIキーが用いられます。しかしこれらのAPIキーが長期間有効でかつ流出した場合、影響が長期間に渡ってしまいます。この対策としては認証情報の有効時間を短期化することが一般的です。
 
-よく用いられるのは、Workload IdentityなどOIDCトークンをベースに短期間の認証情報を得る方法です。たとえば、サービスアカウントが付与されたCloud Run上のAIエージェントがOIDCトークンを生成し、AWS側のロールのアクセストークンを取得しAWSリソースを操作する、といった構成が取れます。
+よく用いられるのは、Workload IdentityなどOIDCトークンをベースに短期間の認証情報を得る方法です(OIDCでOpenAI APIキーを一時発行する具体例は[Short-Lived OpenAI API Access Key](https://hi120ki.github.io/docs/ai-security/short-lived-key/)を参照)。たとえば、サービスアカウントが付与されたCloud Run上のAIエージェントがOIDCトークンを生成し、AWS側のロールのアクセストークンを取得しAWSリソースを操作する、といった構成が取れます。
 
-またWorkload Identityを用いなくても、[GitHub Appのインストールアクセストークン](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)を使えば、AIエージェントに与える認証情報の有効期限を(例えば)1時間に短くできます。
+またWorkload Identityを用いなくても、[GitHub Appのインストールアクセストークン](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app)を使えば、AIエージェントに与える認証情報の有効期限を(例えば)1時間に短くできます(GitHub Appの秘密鍵自体は[Securing a GitHub App Private Key with KMS](https://hi120ki.github.io/docs/github-security/app/)のようにKMSで保護するのが安全です)。
 
 ただし、短期化しても懸念は残ります。[AI-assisted cloud intrusion achieves admin access in 8 minutes](https://www.sysdig.com/blog/ai-assisted-cloud-intrusion-achieves-admin-access-in-8-minutes)においてクラウド環境への侵入の足がかりを取得してからAWSアカウントの管理者権限取得までをLLMの支援を得て約8分で達成したという事例が紹介されています。このようにLLMの支援により悪用の速度が上がっている現在においては認証情報の有効時間を短期化するだけでなく、さらに踏み込んだ対策が必要です。
 
@@ -262,7 +262,7 @@ AIエージェントの挙動をLLM層で監視するだけではなく、AIエ�
 
 ## 5. Prompt Filtering
 
-[Gemini Enterprise](https://cloud.google.com/gemini-enterprise)や[AWS AgentCore](https://aws.amazon.com/bedrock/agentcore)などの汎用Agent Platformで注目されるセキュリティ機能として、プロンプトのフィルタリング機能を[Model Armor](https://cloud.google.com/security/products/model-armor)や[Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)によって標準で有効化できる点が挙げられます。これらのサービスでは、Prompt Injection攻撃に用いられる語句・危険な語句の検知や個人情報に関わる単語を検出するDLP機能などが備わっており、様々な場所で採用が進んでいます。
+[Gemini Enterprise](https://cloud.google.com/gemini-enterprise)や[AWS AgentCore](https://aws.amazon.com/bedrock/agentcore)などの汎用Agent Platformで注目されるセキュリティ機能として、プロンプトのフィルタリング機能を[Model Armor](https://cloud.google.com/security/products/model-armor)(Goでの実装例は[Google Cloud Model Armor Evaluator Guide](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/)を参照)や[Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html)によって標準で有効化できる点が挙げられます。これらのサービスでは、Prompt Injection攻撃に用いられる語句・危険な語句の検知や個人情報に関わる単語を検出するDLP機能などが備わっており、様々な場所で採用が進んでいます。
 
 これらのサービスで防ぐことができるとされるPrompt Injection攻撃はLLMを活用する際の最も大きなリスクとして挙げられますが、一方でAIエージェントへの攻撃のトレンドは[OWASP Top 10 for LLM 2025](https://genai.owasp.org/llm-top-10/)から[OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)へと移り変わっています。
 
@@ -280,7 +280,7 @@ OWASP Top 10 for LLM 2025ではPrompt Injectionが紹介されていますが、
 
 ## 7. Supply Chain Security
 
-またこれらのAgent Platformは大きな権限を扱うため、基盤自体のセキュリティ強化も必要です。特にサプライチェーン攻撃対策のために利用するコンポーネント(AIエージェントフレームワークやMCPサーバーやAgent Skill)の確認やバージョン固定と定期的な更新・設定ファイル領域の書き込み禁止や設定ファイル領域の別セッションへの持ち越しの禁止など基本的な対策が求められます。
+またこれらのAgent Platformは大きな権限を扱うため、基盤自体のセキュリティ強化も必要です。特にサプライチェーン攻撃対策のために利用するコンポーネント(AIエージェントフレームワークやMCPサーバーやAgent Skill)の確認やバージョン固定と定期的な更新(ローカルMCPコンテナのSHA-256ダイジェスト固定については[Local MCP Server Security on Deployment](https://hi120ki.github.io/docs/ai-security/local-mcp-security/)を参照)・設定ファイル領域の書き込み禁止や設定ファイル領域の別セッションへの持ち越しの禁止など基本的な対策が求められます。
 
 ## 8. AIエージェントへのアクセス管理
 
@@ -297,4 +297,9 @@ AIエージェントが賢くなると同時に失敗のスピードが速くな
 ## 参考
 
 - [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
-- [AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/)
+- [2026年のAI Securityの挑戦](https://hi120ki.github.io/ja/blog/posts/20260103/)
+- [Claude Managed Agentsはどこまで安全か？](https://hi120ki.github.io/ja/blog/posts/20260413/)
+- [エージェントキルスイッチの設計と運用](https://hi120ki.github.io/ja/blog/posts/20260809/)
+- [全社エージェント活用を加速するメルカリのAIセキュリティ&ガバナンス実践 (Speaker Deck)](https://speakerdeck.com/hi120ki/mercari-ai-security-conference-2026)
+- [Devinの安全な活用の壁と自動化 (Speaker Deck)](https://speakerdeck.com/hi120ki/devin-agent-harness-token-management)
+- [メルカリのセキュアなDevin管理の自動化 (Speaker Deck)](https://speakerdeck.com/hi120ki/secure-devin-management)

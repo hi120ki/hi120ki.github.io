@@ -168,4 +168,7 @@ image: /img/2026-08-09/ogp.png
 ## 参考
 
 - [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [Agent Platformに必要なセキュリティ対策まとめ](https://hi120ki.github.io/ja/blog/posts/20260223/)
+- [Claude Managed Agentsはどこまで安全か？](https://hi120ki.github.io/ja/blog/posts/20260413/)
+- [Google Cloud Model Armor Evaluator Guide](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/)
 - [Inference hooks](https://claude.com/blog/claude-enterprise-inference-hooks)

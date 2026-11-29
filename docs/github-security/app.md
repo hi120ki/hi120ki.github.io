@@ -3,13 +3,7 @@ sidebar_position: 2
 title: Securing a GitHub App Private Key with Google Cloud KMS
 description: "Protect GitHub App RSA private keys using Google Cloud KMS hardware isolation, IAM roles/cloudkms.signer access controls, and Cloud Audit Logs."
 keywords:
-  [
-    GitHub App security,
-    Google Cloud KMS,
-    JWT signing,
-    private key protection,
-    cloudkms.signer,
-  ]
+  [GitHub App security, Google Cloud KMS, JWT signing, private key protection, cloudkms.signer]
 ---
 
 # Securing a GitHub App Private Key with KMS
@@ -186,3 +180,5 @@ GitHub responds with an installation token valid for 1 hour. And the installati
 - [bradleyfalzon/ghinstallation](https://github.com/bradleyfalzon/ghinstallation)
 - [google/go-github](https://github.com/google/go-github)
 - [octo-sts/app](https://github.com/octo-sts/app)
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/): Using short-lived GitHub App installation tokens for coding agents.
+- [Action Items for Agent Platform Security](https://hi120ki.github.io/blog/posts/20260223/): Pairing 1-hour GitHub App tokens with commit signing via the GitHub GraphQL API.

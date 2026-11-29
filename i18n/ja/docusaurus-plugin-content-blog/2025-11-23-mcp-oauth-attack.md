@@ -37,10 +37,7 @@ OAuthの認可フローにおいては多くの場合、OAuthクライアント�
 
 ```json
 {
-  "redirect_uris": [
-    "https://client.example.org/callback",
-    "https://client.example.org/callback2"
-  ],
+  "redirect_uris": ["https://client.example.org/callback", "https://client.example.org/callback2"],
   "client_name": "My Example Client",
   "client_name#ja-Jpan-JP": "\u30AF\u30E9\u30A4\u30A2\u30F3\u30C8\u540D",
   "token_endpoint_auth_method": "client_secret_basic",
@@ -58,10 +55,7 @@ OAuthの認可フローにおいては多くの場合、OAuthクライアント�
   "client_secret": "cf136dc3c1fc93f31185e5885805d",
   "client_id_issued_at": 2893256800,
   "client_secret_expires_at": 2893276800,
-  "redirect_uris": [
-    "https://client.example.org/callback",
-    "https://client.example.org/callback2"
-  ],
+  "redirect_uris": ["https://client.example.org/callback", "https://client.example.org/callback2"],
   "grant_types": ["authorization_code", "refresh_token"],
   "client_name": "My Example Client",
   "client_name#ja-Jpan-JP": "\u30AF\u30E9\u30A4\u30A2\u30F3\u30C8\u540D",
@@ -151,3 +145,7 @@ MCPに限らず既存のOAuthのエコシステムの中でOAuth Phishingの立�
 - [Building MCP with OAuth Client ID Metadata (CIMD)](https://stytch.com/blog/oauth-client-id-metadata-mcp/)
 - [SEP-991: Enable URL-based Client Registration using OAuth Client ID Metadata Documents](https://github.com/modelcontextprotocol/modelcontextprotocol/issues/991)
 - [Client Registration Approaches](https://github.com/modelcontextprotocol/modelcontextprotocol/blob/main/docs/specification/draft/basic/authorization.mdx#client-registration-approaches)
+- [MCPの認証と認可の現在と未来](https://hi120ki.github.io/ja/blog/posts/20250728/)
+- [Local MCP Server Security on Deployment](https://hi120ki.github.io/docs/ai-security/local-mcp-security/)
+- [2026年のAI Securityの挑戦](https://hi120ki.github.io/ja/blog/posts/20260103/)
+- [MCPの認証と認可 - MCP Meetup Tokyo 2025 (Speaker Deck)](https://speakerdeck.com/hi120ki/mcp-authorization)
