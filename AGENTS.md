@@ -16,6 +16,7 @@
 - `npm run build` — production build to `build/`; fails on broken links.
 - `npm run serve` — serve the built site locally for smoke checks.
 - `npm run typecheck` — TypeScript type validation; run before opening a PR.
+- `prek install` / `prek run` — install and run git pre-commit hooks defined in `prek.toml` (`oxfmt`, `typos`, `gitleaks`, and `pre-commit-hooks`).
 - `npm run deploy` — deploy via Docusaurus GitHub Pages pipeline (project owners only).
 - `npm run translate` / `npm run write-translations` — generate locale files when adding strings.
 
