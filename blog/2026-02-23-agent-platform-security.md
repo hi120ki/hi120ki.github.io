@@ -3,6 +3,16 @@ title: Action Items for Agent Platform Security
 description: "OpenClaw and remote coding agents assume file system, shell, and network access, so the platform sets the ceiling on damage. Covers sandboxing, egress allowlists, credential injection proxies, signed commits through the GitHub GraphQL API, observability, and shared LLM memory."
 authors: [hi120ki]
 tags: [AI, Security, LLM, Agent, MCP]
+keywords:
+  [
+    agent platform security,
+    OpenClaw,
+    Claude Agent SDK,
+    remote coding agents,
+    sandboxing,
+    egress allowlist,
+    credential injection proxy,
+  ]
 slug: posts/20260223
 image: /img/2026-02-23/ogp.png
 ---

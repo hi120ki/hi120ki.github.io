@@ -1,5 +1,16 @@
 ---
 sidebar_position: 2
+title: Local MCP Server Security on Deployment
+description: "Security best practices for running local MCP servers safely: short-lived OAuth2 tokens in OS keychains, containerized execution, and SHA-256 image digest pinning against supply chain attacks."
+keywords:
+  [
+    MCP security,
+    local MCP server,
+    Model Context Protocol,
+    OAuth2,
+    supply chain security,
+    Docker digest pinning,
+  ]
 ---
 
 # Local MCP Server Security on Deployment

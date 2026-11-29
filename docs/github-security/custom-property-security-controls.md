@@ -1,5 +1,15 @@
 ---
 sidebar_position: 3
+title: GitHub Custom Property Based Security Controls
+description: "Automate GitHub organization security governance by combining repository Custom Properties, rulesets, and bulk management with gh-custom-property-manager."
+keywords:
+  [
+    GitHub Custom Properties,
+    GitHub rulesets,
+    security governance,
+    gh-custom-property-manager,
+    repository security,
+  ]
 ---
 
 # Custom Property based Security Controls

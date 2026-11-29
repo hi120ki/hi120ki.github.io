@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import Head from "@docusaurus/Head";
+import Translate, { translate } from "@docusaurus/Translate";
 import useDocusaurusContext from "@docusaurus/useDocusaurusContext";
 import Layout from "@theme/Layout";
 
@@ -19,7 +21,9 @@ function HomepageHeader() {
               Hiroki Akamatsu - hi120ki
             </div>
             <div className={styles.heroProfileRole}>
-              AI & Platform Security Engineer
+              <Translate id="homepage.hero.role">
+                AI & Platform Security Engineer
+              </Translate>
             </div>
           </div>
         </div>
@@ -113,29 +117,72 @@ function TimelineItem({
 }
 
 export default function Home(): ReactNode {
-  const { siteConfig } = useDocusaurusContext();
+  const { siteConfig, i18n } = useDocusaurusContext();
+  const title = translate({
+    id: "homepage.title",
+    message: "Hiroki Akamatsu (hi120ki) — AI & Platform Security Engineer",
+  });
+  const description = translate({
+    id: "homepage.description",
+    message:
+      "AI & Platform Security Engineer specializing in LLM infrastructure security, AI agent platforms, MCP authorization, cloud security, and penetration testing.",
+  });
+  const isDefaultLocale = i18n.currentLocale === i18n.defaultLocale;
+  const pageUrl = isDefaultLocale
+    ? `${siteConfig.url}/`
+    : `${siteConfig.url}/${i18n.currentLocale}/`;
+
+  const profileSchema = {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${pageUrl}#profilepage`,
+    url: pageUrl,
+    name: title,
+    description,
+    inLanguage: i18n.currentLocale,
+    mainEntity: {
+      "@id": `${siteConfig.url}/#person`,
+    },
+  };
+
   return (
-    <Layout
-      title={`Hello from ${siteConfig.title}`}
-      description="Description will go into a meta tag in <head />"
-    >
+    <Layout title={title} description={description}>
+      <Head>
+        <script type="application/ld+json">
+          {JSON.stringify(profileSchema)}
+        </script>
+      </Head>
       <HomepageHeader />
       <main>
-        <Section id="about" title="About Me">
+        <Section
+          id="about"
+          title={translate({
+            id: "homepage.about.title",
+            message: "About Me",
+          })}
+        >
           <p>
-            I am an AI & Platform Security Engineer focused on AI system
-            security, including hands-on experience designing secure LLM
-            infrastructure, authoring agent platform security guidelines, and
-            researching attack surfaces specific to AI environments. Cloud
-            security work spans Google Cloud, AWS, and Kubernetes, with
-            particular depth in credential lifecycle management and policy
-            enforcement at scale. I have investigated and published on prompt
-            injection, unsafe agent behavior, and OAuth phishing in MCP
-            environments, and share findings through technical articles and
-            talks at AI engineering events in Japan.
+            <Translate id="homepage.about.body">
+              I am an AI & Platform Security Engineer focused on AI system
+              security, including hands-on experience designing secure LLM
+              infrastructure, authoring agent platform security guidelines, and
+              researching attack surfaces specific to AI environments. Cloud
+              security work spans Google Cloud, AWS, and Kubernetes, with
+              particular depth in credential lifecycle management and policy
+              enforcement at scale. I have investigated and published on prompt
+              injection, unsafe agent behavior, and OAuth phishing in MCP
+              environments, and share findings through technical articles and
+              talks at AI engineering events in Japan.
+            </Translate>
           </p>
         </Section>
-        <Section id="experience" title="Professional Experience">
+        <Section
+          id="experience"
+          title={translate({
+            id: "homepage.experience.title",
+            message: "Professional Experience",
+          })}
+        >
           <TimelineItem
             date="May 2025 - Present"
             title="Mercari, Inc. — AI Security Engineer, Tech Lead (AI Security Team)"

@@ -1,5 +1,16 @@
 ---
 sidebar_position: 4
+title: Google Cloud Model Armor Evaluator Guide
+description: "Practical guide to Google Cloud Model Armor for defending LLMs against prompt injection, jailbreaking, malicious URLs, and sensitive data exfiltration across inputs and outputs."
+keywords:
+  [
+    Google Cloud Model Armor,
+    LLM security,
+    prompt injection detection,
+    jailbreak defense,
+    sensitive data protection,
+    AI guardrails,
+  ]
 ---
 
 # Model Armor Evaluator

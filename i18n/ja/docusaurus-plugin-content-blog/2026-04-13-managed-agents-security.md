@@ -3,6 +3,16 @@ title: Claude Managed Agentsはどこまで安全か？
 description: "Claude Managed AgentsはCredential VaultとBrain・Handsの分離で認証情報をサンドボックスから隔離します。その構造を追った上で、ランタイム監視と出力フィルタリングの不足やワークスペース共有が生むConfused Deputy Problemへの対処を扱います。"
 authors: [hi120ki]
 tags: [AI, Security, LLM, Agent, MCP]
+keywords:
+  [
+    Claude Managed Agents,
+    Anthropic,
+    Credential Vault,
+    サンドボックス,
+    ランタイム監視,
+    Confused Deputy Problem,
+    AIエージェントセキュリティ,
+  ]
 slug: posts/20260413
 image: /img/2026-04-13/ogp.png
 ---

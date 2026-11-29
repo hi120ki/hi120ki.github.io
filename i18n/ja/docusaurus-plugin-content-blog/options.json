@@ -1,14 +1,14 @@
 {
   "title": {
-    "message": "Blog",
+    "message": "hi120ki ブログ — AI & プラットフォームセキュリティ",
     "description": "The title for the blog used in SEO"
   },
   "description": {
-    "message": "Blog",
+    "message": "AIセキュリティ、エージェントプラットフォーム設計、MCP認証認可、クラウドセキュリティ、CTF・ペネトレーションテストに関する技術ブログ。",
     "description": "The description for the blog used in SEO"
   },
   "sidebar.title": {
-    "message": "Recent posts",
+    "message": "最近の記事",
     "description": "The label for the left sidebar"
   }
 }

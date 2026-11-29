@@ -336,5 +336,23 @@
   },
   "copyPageButton.view.description": {
     "message": "このページをプレーンテキストで表示"
+  },
+  "homepage.title": {
+    "message": "赤松 宏樹 (hi120ki) — AI & Platform Security Engineer"
+  },
+  "homepage.description": {
+    "message": "AI・プラットフォームセキュリティエンジニア（hi120ki）。LLM基盤セキュリティ、AIエージェントプラットフォーム設計、MCP認証認可、クラウドセキュリティ、ペネトレーションテストに関する技術記事・ドキュメントを公開しています。"
+  },
+  "homepage.hero.role": {
+    "message": "AI & プラットフォームセキュリティエンジニア"
+  },
+  "homepage.about.title": {
+    "message": "自己紹介"
+  },
+  "homepage.about.body": {
+    "message": "AIシステムのセキュリティに特化したAI & プラットフォームセキュリティエンジニアとして、安全なLLM基盤の設計・構築、AIエージェントプラットフォーム向けセキュリティガイドラインの策定、AI環境固有の攻撃面（プロンプトインジェクション、エージェントの安全でない挙動、MCP環境におけるOAuthフィッシングなど）の研究に取り組んでいます。また、Google Cloud・AWS・Kubernetesにまたがるクラウドセキュリティや、大規模環境におけるクレデンシャルライフサイクル管理・ポリシー強制にも従事し、技術ブログや国内カンファレンスでの登壇を通じて知見を発信しています。"
+  },
+  "homepage.experience.title": {
+    "message": "職務経歴"
   }
 }

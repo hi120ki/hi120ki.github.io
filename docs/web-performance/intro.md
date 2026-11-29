@@ -1,5 +1,9 @@
 ---
 sidebar_position: 1
+title: Web Performance Guide
+description: "Practical web performance engineering and ISUCON tuning notes covering operational checklists, Linux/MySQL/Nginx/Redis tuning, monitoring, and log analysis."
+keywords:
+  [web performance, ISUCON, Linux tuning, MySQL, Nginx, Redis, profiling]
 ---
 
 # Introduction

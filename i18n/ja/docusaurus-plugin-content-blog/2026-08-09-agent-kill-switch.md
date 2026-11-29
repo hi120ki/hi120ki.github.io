@@ -3,6 +3,15 @@ title: エージェントキルスイッチの設計と運用
 description: "キルスイッチはボタン一つではなく、検知・判断・強制・証跡保全・巻き戻しを担うエージェント外部の制御プレーンです。プロンプト指示やプロセス停止・権限剥奪では止まらない理由を挙げ、非バイパス性やfail-closed・段階的な停止スコープといった要件を示します。"
 authors: [hi120ki]
 tags: [AI, Security, LLM, Agent, MCP, OAuth]
+keywords:
+  [
+    エージェント キルスイッチ,
+    AIエージェント 制御プレーン,
+    Agent Goal Hijacking,
+    fail-closed,
+    段階的停止,
+    AIガバナンス,
+  ]
 slug: posts/20260809
 image: /img/2026-08-09/ogp.png
 ---

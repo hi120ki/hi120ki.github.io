@@ -1,5 +1,16 @@
 ---
 sidebar_position: 2
+title: Cross-Platform Cloud Identity Federation
+description: "Replace static AWS IAM and Google Cloud Service Account keys with short-lived credentials using OIDC and SAML workload identity federation."
+keywords:
+  [
+    cloud identity federation,
+    OIDC,
+    workload identity federation,
+    AWS IAM,
+    Google Cloud,
+    short-lived credentials,
+  ]
 ---
 
 # Cross-Platform Federation

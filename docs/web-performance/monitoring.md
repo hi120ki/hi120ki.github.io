@@ -1,5 +1,8 @@
 ---
 sidebar_position: 4
+title: Web Performance Monitoring Tools (Netdata & pprof)
+description: "Real-time server resource monitoring with Netdata and CPU, memory, and goroutine profiling for Go web applications using pprof and Graphviz."
+keywords: [Netdata, pprof, Go profiling, web performance monitoring, Graphviz]
 ---
 
 # Monitoring Tools

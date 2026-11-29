@@ -1,5 +1,16 @@
 ---
 sidebar_position: 1
+title: Security & Engineering Documentation
+description: "Technical documentation and practical checklists for AI security, AI penetration testing, cloud federation, GitHub security controls, OSCP pentesting, and web performance."
+keywords:
+  [
+    AI security,
+    AI penetration testing,
+    cloud security,
+    GitHub security,
+    penetration testing,
+    web performance,
+  ]
 ---
 
 # Introduction

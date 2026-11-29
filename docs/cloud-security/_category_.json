@@ -1,5 +1,8 @@
 {
   "label": "Cloud Security",
   "position": 4,
-  "link": { "type": "generated-index" }
+  "link": {
+    "type": "generated-index",
+    "description": "Cloud security architecture notes on workload identity federation and eliminating long-lived static credentials across AWS and Google Cloud."
+  }
 }
