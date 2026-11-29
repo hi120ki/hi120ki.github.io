@@ -85,7 +85,7 @@ Each section provides a checklist item, why it matters, and a concrete recommend
 
 **Why:** Long-lived API keys that leak through prompt injection or log exposure remain exploitable for their entire lifetime. With LLM-assisted exploitation, attackers can escalate privileges within minutes.
 
-**Recommendation:** Use Workload Identity (OIDC-based token exchange) to issue short-lived credentials. For GitHub, use GitHub App installation access tokens (1-hour expiry) instead of Personal Access Tokens. Never store long-lived API keys in the agent environment.
+**Recommendation:** Use Workload Identity (OIDC-based token exchange) to issue short-lived credentials. For GitHub, use GitHub App installation access tokens (1-hour expiry) instead of Personal Access Tokens, and protect the GitHub App private key in KMS rather than inside the runtime ([Securing a GitHub App Private Key with KMS](https://hi120ki.github.io/docs/github-security/app/)). For temporary OpenAI API keys issued via OIDC, see [Short-Lived OpenAI API Access Key](https://hi120ki.github.io/docs/ai-security/short-lived-key/). Never store long-lived API keys in the agent environment.
 
 ### 3.3 Credential injection proxy
 
@@ -93,7 +93,7 @@ Each section provides a checklist item, why it matters, and a concrete recommend
 
 **Why:** Even short-lived credentials can be exfiltrated during their validity window. If the agent never holds credentials at all, the risk of direct leakage drops to near zero.
 
-**Recommendation:** Deploy a credential injection proxy (e.g. [WardGate](https://github.com/wardgate/wardgate)) that intercepts outbound HTTP requests from the agent and attaches authentication headers before forwarding. The agent only knows the proxy URL and never sees any credentials. Alternatively, provide unauthenticated Remote MCP servers accessible only from within the agent's network.
+**Recommendation:** Deploy a credential injection proxy (e.g. [WardGate](https://github.com/wardgate/wardgate)) that intercepts outbound HTTP requests from the agent and attaches authentication headers before forwarding. The agent only knows the proxy URL and never sees any credentials. Alternatively, provide unauthenticated Remote MCP servers accessible only from within the agent's network. In multi-user agent platforms, combine proxy-based injection with strict per-user vault isolation so one user's session cannot access another user's credentials (see the Confused Deputy discussion in [How Secure Are Claude Managed Agents?](https://hi120ki.github.io/blog/posts/20260413/)).
 
 ### 3.4 Commit signing without long-lived keys
 
@@ -109,7 +109,7 @@ Each section provides a checklist item, why it matters, and a concrete recommend
 
 **Why:** AI agents can make incorrect updates or deletions. Third-party services may not provide built-in recovery for such changes.
 
-**Recommendation:** Snapshot or back up resource state before agent actions. For source code, enforce Branch Rulesets to prevent direct pushes to the default branch and require PR reviews. For irreversible actions (e.g. sending emails), implement Human in the Loop.
+**Recommendation:** Snapshot or back up resource state before agent actions. For source code, enforce Branch Rulesets to prevent direct pushes to the default branch and require PR reviews (see [GitHub Custom Property Based Security Controls](https://hi120ki.github.io/docs/github-security/custom-property-security-controls/) for managing rulesets at scale). For irreversible actions (e.g. sending emails), implement Human in the Loop.
 
 ## 4. Observability
 
@@ -153,7 +153,7 @@ Each section provides a checklist item, why it matters, and a concrete recommend
 
 **Why:** Prompt filtering provides a baseline defense against prompt injection, data exfiltration via prompts, and generation of harmful content.
 
-**Recommendation:** Enable [Model Armor](https://cloud.google.com/security/products/model-armor) (Google Cloud) or [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) (AWS). For proxy-level deployment across multiple agents, use [LiteLLM Guardrails](https://docs.litellm.ai/docs/proxy/guardrails/quick_start).
+**Recommendation:** Enable [Model Armor](https://cloud.google.com/security/products/model-armor) (Google Cloud; see the [Google Cloud Model Armor Evaluator Guide](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/) for a Go implementation example) or [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html) (AWS). For proxy-level deployment across multiple agents, use [LiteLLM Guardrails](https://docs.litellm.ai/docs/proxy/guardrails/quick_start).
 
 ### 5.2 Defense in depth beyond prompt filtering
 
@@ -189,7 +189,7 @@ Each section provides a checklist item, why it matters, and a concrete recommend
 
 **Why:** Agent Platforms handle significant permissions. A compromised framework or MCP server in the supply chain can lead to credential theft or data exfiltration.
 
-**Recommendation:** Pin all dependencies to exact versions or content hashes. Perform regular dependency audits. Use container image digests (e.g. `image@sha256:...`) instead of mutable tags.
+**Recommendation:** Pin all dependencies to exact versions or content hashes. Perform regular dependency audits. Use container image digests (e.g. `image@sha256:...`) instead of mutable tags—see [Local MCP Server Security on Deployment](https://hi120ki.github.io/docs/ai-security/local-mcp-security/) for concrete MCP container pinning patterns.
 
 ### 7.2 Read-only configuration
 
@@ -219,5 +219,8 @@ Each section provides a checklist item, why it matters, and a concrete recommend
 
 ## References
 
-- [Action Items for Agent Platform Security](https://hi120ki.github.io/blog/posts/20260223/)
-- [AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/)
+- [Action Items for Agent Platform Security](https://hi120ki.github.io/blog/posts/20260223/): Detailed rationale and implementation examples behind the controls in this checklist.
+- [How Secure Are Claude Managed Agents?](https://hi120ki.github.io/blog/posts/20260413/): Security review of a hosted agent platform against these control domains and multi-user vault isolation.
+- [Designing and Operating an Agent Kill Switch](https://hi120ki.github.io/blog/posts/20260809/): External control-plane design for emergency containment once baseline platform controls are in place.
+- [AI Security Action Items for the Second Half of 2026](https://hi120ki.github.io/blog/posts/20260701/): Broader roadmap covering agent identity, Okta Cross-App Access, MCP tool permissions, and sandbox standardization.
+- [AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/): Industry context for agent platforms, prompt guardrail tuning, and Shadow AI mitigation.

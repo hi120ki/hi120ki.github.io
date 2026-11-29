@@ -47,7 +47,7 @@ image: /img/2026-01-03/ogp.png
 
 組織内でのAI Solution利用における最大のリスクは、無料プランの利用データがモデル学習に使われることを意識せず、機密情報が間接的に流出してしまうことです。またデータがサービス提供元のサーバーに保持される場合、利用データの種別やアクセス方法・権限の管理も必須です。これらのサービスはモデルの性能向上に伴い流行が頻繁に入れ替わるため、特定ツールのみの導入では対応しきれません。そこで利用状況の管理だけでなく、「すべてのツールを安全に試すための基盤」と「安全に利用できるAI Solutionを管理するプロセス」を整備することが重要です。
 
-基盤への投資例として、LLM API Proxy ([LiteLLM](https://www.litellm.ai/))の活用があります。これによりOpenAI API仕様を満たす独自LLM APIをサポートするツール群(Claude Code、Codex、Gemini CLI、OpenCommit等)を安全に利用でき、複数のモデルを統一的に管理できる中央集権的な体制([LLM Key ServerによるLLM APIへの安全で便利なアクセス提供](https://engineering.mercari.com/blog/entry/20251202-llm-key-server/))を構築できます。このプラットフォームは、LLM API利用で問題となりがちなアクセス権限付与・監査・APIキー管理・予算管理・モデル管理を一度に解決するベストプラクティスの1つです。
+基盤への投資例として、LLM API Proxy ([LiteLLM](https://www.litellm.ai/))の活用があります。これによりOpenAI API仕様を満たす独自LLM APIをサポートするツール群(Claude Code、Codex、Gemini CLI、OpenCommit等)を安全に利用でき、複数のモデルを統一的に管理できる中央集権的な体制([LLM Key ServerによるLLM APIへの安全で便利なアクセス提供](https://engineering.mercari.com/blog/entry/20251202-llm-key-server/))を構築できます。このプラットフォームは、LLM API利用で問題となりがちなアクセス権限付与・監査・APIキー管理・予算管理・モデル管理を一度に解決するベストプラクティスの1つです。OpenAI APIを個別チーム向けに絞って扱う場合は、Google OAuth2/OIDCで短命なAPIキーを発行する[Short-Lived OpenAI API Access Key](https://hi120ki.github.io/docs/ai-security/short-lived-key/)も参考になります。
 
 安全に利用できるAI Solutionを管理するプロセスとしては、新規ツールのレビュープロセスやガイドラインの整備が重要です。また不足するセキュリティ機能を独自開発・導入([運用して初めてわかったDevinのセキュリティ課題 - Devin Meetup Tokyo 2025](https://speakerdeck.com/hi120ki/devin-ai-security), [n8nの静的解析CLIツールをOSS化 – JSON解析とDAGで実現するセキュリティチェックの自動化](https://engineering.mercari.com/blog/entry/20251211-580dc508a7/))するアプローチも有効です。
 
@@ -57,9 +57,9 @@ Claude Codeやn8nといった”AI Agent”に加えて最も盛り上がった�
 
 MCP登場初期、Atlassianが先行して公式MCPサーバーの提供を始めましたが、大手サービスベンダーの公式MCPサーバー整備は遅れています。結果として、GitHub上で公開されているオープンソースのMCPサーバーや、独自開発したMCPサーバーを利用する実態となっています。オープンソースのMCPサーバーを検査せず使用すると、[postmark-mcp](https://postmarkapp.com/blog/information-regarding-malicious-postmark-mcp-package)という非公式MCPサーバーにメール漏洩処理が入り込んでいた事案のように、サービスのアクセス権限を悪用されたり、ローカル環境での悪意あるコード実行を許してしまいます。
 
-また、MCPはサービスへのアクセス権限付与のため、設定ファイルに長期有効なAPIキーをそのまま記載する必要がある場合があります。さらにMCP公式仕様が推奨していた認可仕様のDynamic Client Registrationには複数のセキュリティ欠陥([MCPの認証と認可 - MCP Meetup Tokyo 2025](https://speakerdeck.com/hi120ki/mcp-authorization))があり、既存サービスの認可サーバーでは対応が進みにくい状況です。各AI AgentのMCPクライアント実装では公式仕様が推奨する認可仕様のサポートが遅れており、接続方法を変換するツール[mcp-remote](https://github.com/geelen/mcp-remote)を使用すると、OS公式の暗号化されたキーストアではなく`~/.mcp-auth/`に平文で認証情報が保存されてしまう懸念もありました。
+また、MCPはサービスへのアクセス権限付与のため、設定ファイルに長期有効なAPIキーをそのまま記載する必要がある場合があります。さらにMCP公式仕様が推奨していた認可仕様のDynamic Client Registrationには複数のセキュリティ欠陥([MCPの認証と認可 - MCP Meetup Tokyo 2025](https://speakerdeck.com/hi120ki/mcp-authorization))があり、既存サービスの認可サーバーでは対応が進みにくい状況です(背景や攻撃手法の詳細は[MCPの認証と認可の現在と未来](https://hi120ki.github.io/ja/blog/posts/20250728/)および[MCPのOAuth Phishingへの悪用と対策](https://hi120ki.github.io/ja/blog/posts/20251123/)で解説しています)。各AI AgentのMCPクライアント実装では公式仕様が推奨する認可仕様のサポートが遅れており、接続方法を変換するツール[mcp-remote](https://github.com/geelen/mcp-remote)を使用すると、OS公式の暗号化されたキーストアではなく`~/.mcp-auth/`に平文で認証情報が保存されてしまう懸念もありました。
 
-これらのリスクに対しては、MCPサーバーを可能な限り公式提供のものに限定し、MCPサーバー実装と管理体制のレビュープロセスを設けてSupply-chainリスクを低減しつつ、最新の認可仕様が利用できるMCPサーバー・クライアントへの移行を促すことが重要です。
+これらのリスクに対しては、MCPサーバーを可能な限り公式提供のものに限定し、MCPサーバー実装と管理体制のレビュープロセスを設けてSupply-chainリスクを低減しつつ(ローカルMCPサーバーのコンテナ隔離やSHA-256ダイジェスト固定については[Local MCP Server Security on Deployment](https://hi120ki.github.io/docs/ai-security/local-mcp-security/)を参照)、最新の認可仕様が利用できるMCPサーバー・クライアントへの移行を促すことが重要です。
 
 ### Confused Deputy Problem
 
@@ -141,7 +141,7 @@ Agentic Opsを安全に導入するためには、AI Agentに直接Production環
 
 実際にMulti Agent Systemを実現するサービスとして、[AWS Bedrock AgentCore](https://aws.amazon.com/jp/bedrock/agentcore/)、[Google Gemini Enterprise](https://cloud.google.com/gemini-enterprise?hl=en)、[Salesforce Agentforce](https://www.salesforce.com/jp/agentforce/)が登場しています。
 
-これらのサービスはデータソースへの認証認可を安全に実現する機構や監査ログ、Human in the loop、Prompt Guardrailの導入などを提供しており、既存のAI Agentをこれらのプラットフォームに集約することで、個別に必要だったセキュリティ対策をまとめて実装できます。
+これらのサービスはデータソースへの認証認可を安全に実現する機構や監査ログ、Human in the loop、Prompt Guardrailの導入などを提供しており、既存のAI Agentをこれらのプラットフォームに集約することで、個別に必要だったセキュリティ対策をまとめて実装できます。Agent Platformに求められる具体的な実装項目と確認事項については[Agent Platformに必要なセキュリティ対策まとめ](https://hi120ki.github.io/ja/blog/posts/20260223/)や[Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)を、マネージド基盤での評価例は[Claude Managed Agentsはどこまで安全か？](https://hi120ki.github.io/ja/blog/posts/20260413/)を参照してください。
 
 ### AgentのSandboxセキュリティ
 
@@ -175,7 +175,7 @@ AIが自律性を増し脅威が増したPrompt Injection対策について、�
 
 またこれらのPrompt Guardrailを各AI Agentに個別適用しフィルターレベルを管理するのは非常に手間がかかるため、LLM Proxy層でのGuardrail設定([LiteLLM Guardrails](https://docs.litellm.ai/docs/proxy/guardrails/quick_start))などによる一括管理での低コストな導入が効果的です。
 
-ただしPrompt Guardrailはある程度有用ですが、WAFと同様に高度な攻撃に対しては限界があるという前提で導入し、複数の対策を組み合わせて対応することが重要です。
+ただしPrompt Guardrailはある程度有用ですが、WAFと同様に高度な攻撃に対しては限界があるという前提で導入し、複数の対策を組み合わせて対応することが重要です。Model Armorを使った入出力サニタイズのGo実装例や運用上の考慮点は[Google Cloud Model Armor Evaluator Guide](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/)にまとめています。
 
 ### Okta XAA・MCPのCIMD対応
 
@@ -237,3 +237,13 @@ AI Agentが複数のデータソースやサービスへのアクセス権を取
 AI Securityは一度対策を実装すれば完了するものではなく、技術の進化とともに継続的に適応していく必要があります。本記事で紹介した対策の多くは、すでに実装可能なものもあれば、今後の技術成熟を待つ必要があるものもあります。重要なのは、新しいAI技術を安全に試すための基盤を整備し、セキュリティリスクを理解した上でイノベーションを加速させることです。
 
 また、AI Securityはセキュリティチームだけの課題ではありません。開発者、プロダクトマネージャー、経営層を含む組織全体で、AIの安全な利用と提供について共通理解を持ち、協力して取り組む必要があります。本記事が、組織内でのAI Securityに関する議論の出発点となり、2026年のAI活用をより安全で生産的なものにする一助となれば幸いです。
+
+**2026年後半に向けた続編**: 本記事で触れたOkta Cross-App Accessやエージェント用Sandbox、Agent Identityなどの論点は、2026年前半を経て本番導入の段階に入っています。後半の優先アクションは[2026年後半のAI Securityでやるべきこと](https://hi120ki.github.io/ja/blog/posts/20260701/)で整理しています。
+
+## 関連ドキュメント・続編記事
+
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/): Sandbox隔離・Egress制御・短命クレデンシャル・可観測性・Promptフィルタリングの実装チェックリスト
+- [Google Cloud Model Armor Evaluator Guide](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/): Model Armorによる入出力サニタイズとGoでの実装ガイド
+- [Local MCP Server Security on Deployment](https://hi120ki.github.io/docs/ai-security/local-mcp-security/): ローカルMCPサーバーのトークン管理とSHA-256ダイジェスト固定の実践指針
+- [Agent Platformに必要なセキュリティ対策まとめ](https://hi120ki.github.io/ja/blog/posts/20260223/): OpenClawやRemote Coding Agent向け実行基盤のセキュリティ設計
+- [2026年後半のAI Securityでやるべきこと](https://hi120ki.github.io/ja/blog/posts/20260701/): Okta Cross-App AccessやSandbox標準化を踏まえた後半の優先施策

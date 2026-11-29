@@ -216,7 +216,7 @@ In other words, code running inside the sandbox simply has no way to access cred
 
 ## Security Review
 
-I reviewed Managed Agents' security using the framework from my February post "[Action Items for Agent Platform Security](https://hi120ki.github.io/blog/posts/20260223/)," going through each category.
+I reviewed Managed Agents' security using the framework from my February post "[Action Items for Agent Platform Security](https://hi120ki.github.io/blog/posts/20260223/)" (and the companion [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)), going through each category.
 
 ### Sandbox
 
@@ -289,7 +289,7 @@ On your own servers, you could deploy Falco or eBPF-based monitoring tools. But 
 
 ### Prompt Filtering
 
-For defending against Prompt Injection and Agent Goal Hijacking (attacks that rewrite what the agent is trying to do), you'd want to filter both input and output with tools like Model Armor.
+For defending against Prompt Injection and Agent Goal Hijacking (attacks that rewrite what the agent is trying to do), you'd want to filter both input and output with tools like [Model Armor](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/).
 
 The OWASP Top 10 for Agentic Applications 2026 now lists Agent Goal Hijacking as a top threat, replacing Prompt Injection. The attack works by embedding malicious instructions in the agent's interactions to redirect its goals.
 
@@ -380,7 +380,7 @@ End users never need to access Claude Console, and they never directly touch the
 
 1. The user authenticates through Google Cloud IAP (Identity-Aware Proxy). IAP is Google Cloud's application-level authentication layer that transparently identifies users on every request.
 2. The authenticated user sees buttons for each service: Notion, Slack, GitHub, Atlassian, and others.
-3. Clicking a button starts the OAuth flow. Behind the scenes, this uses Dynamic Client Registration (DCR) on MCP servers for automatic OAuth client registration, or pre-configured OAuth clients.
+3. Clicking a button starts the OAuth flow. Behind the scenes, this uses [Dynamic Client Registration (DCR)](https://hi120ki.github.io/blog/posts/20250728/) on MCP servers for automatic OAuth client registration, or pre-configured OAuth clients.
 4. After the OAuth flow completes, the access token and refresh token are automatically stored in the Credential Vault API through the Anthropic SDK. The Vault's displayName uses the user identifier from IAP, keeping the user-to-Vault mapping clear.
 5. When creating an agent session, the system identifies the user, looks up the matching Vault through the Credential Vault API, and passes it to `vault_ids`.
 
@@ -404,6 +404,8 @@ For auditing, you need a way to accurately collect and analyze session logs show
 
 I'm hoping these supporting features for agent adoption will be added to the platform over time. I'd be happy if this open-source project helps others get started with Managed Agents.
 
+For enterprise-wide MCP authentication without per-user OAuth consent flows, Claude Enterprise subsequently adopted Okta Cross-App Access / Enterprise-Managed Authorization, covered in [AI Security Action Items for the Second Half of 2026](https://hi120ki.github.io/blog/posts/20260701/). For emergency containment beyond baseline platform isolation, see [Designing and Operating an Agent Kill Switch](https://hi120ki.github.io/blog/posts/20260809/).
+
 ## References
 
 - [Scaling Managed Agents: Decoupling the brain from the hands - Anthropic Engineering Blog](https://www.anthropic.com/engineering/managed-agents)
@@ -413,4 +415,6 @@ I'm hoping these supporting features for agent adoption will be added to the pla
 - [Tools - Claude Platform Docs](https://platform.claude.com/docs/en/managed-agents/tools)
 - [Authenticate with vaults - Claude Platform Docs](https://platform.claude.com/docs/en/managed-agents/vaults)
 - [Action Items for Agent Platform Security - hi120ki blog](https://hi120ki.github.io/blog/posts/20260223/)
+- [Agent Platform Security Checklist - hi120ki docs](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [Google Cloud Model Armor Evaluator Guide - hi120ki docs](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/)
 - [@claudeai - Managed Agents announcement](https://x.com/claudeai/status/2041927687460024721)
