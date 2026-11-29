@@ -36,7 +36,7 @@
     "description": "The label of footer link with label=GitHub linking to https://github.com/hi120ki"
   },
   "copyright": {
-    "message": "Copyright © 2025 hi120ki. Built with Docusaurus.",
+    "message": "Copyright © 2026 hi120ki. Built with Docusaurus.",
     "description": "The footer copyright"
   },
   "link.title.Sections": {
@@ -94,5 +94,9 @@
   "link.item.label.GitHub Security": {
     "message": "GitHub Security",
     "description": "The label of footer link with label=GitHub Security linking to /docs/github-security/intro"
+  },
+  "link.item.label.AI Penetration": {
+    "message": "AI Penetration",
+    "description": "The label of footer link with label=AI Penetration linking to /docs/ai-pentest/intro"
   }
 }

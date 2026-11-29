@@ -1,5 +1,16 @@
 ---
 sidebar_position: 3
+title: Short-Lived OpenAI API Access Key
+description: "Replace static OpenAI API keys with on-demand, short-lived credentials issued via Google OAuth2 and OIDC authentication using OpenAI Key Server."
+keywords:
+  [
+    OpenAI API key,
+    short-lived credentials,
+    OIDC,
+    Google OAuth2,
+    OpenAI Key Server,
+    AI security,
+  ]
 ---
 
 # Short-Lived OpenAI API Access Key

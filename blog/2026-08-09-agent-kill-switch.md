@@ -3,6 +3,15 @@ title: Designing and Operating an Agent Kill Switch
 description: "A kill switch stops nothing on its own. Prompt instructions, process kills, and credential revocation all fall short, so stopping takes a control plane outside the agent with staged shutdown, layered enforcement, and tamper-proof evidence."
 authors: [hi120ki]
 tags: [AI, Security, LLM, Agent, MCP, OAuth]
+keywords:
+  [
+    AI agent kill switch,
+    agent control plane,
+    staged shutdown,
+    agent goal hijacking,
+    LLM security,
+    AI governance,
+  ]
 slug: posts/20260809
 image: /img/2026-08-09/ogp.png
 ---

@@ -1,16 +1,22 @@
 # hi120ki
 
-> Security engineering documentation and technical articles about AI security, cloud security, GitHub security, penetration testing, and web performance.
+> Security engineering documentation and technical articles about AI security, AI penetration testing, cloud security, GitHub security, penetration testing, and web performance.
 
 The canonical links below point to the English site. Japanese translations are available from the optional Japanese site link.
 
 ## Documentation
 
 - [AI Security](https://hi120ki.github.io/docs/ai-security/intro/): Guidance for securing AI systems, agents, credentials, and MCP integrations.
-- [Cloud Security](https://hi120ki.github.io/docs/cloud-security/intro/): Notes on cloud security architecture and identity federation.
-- [GitHub Security](https://hi120ki.github.io/docs/github-security/intro/): Security controls and practices for GitHub organizations and applications.
-- [Penetration Testing](https://hi120ki.github.io/docs/pentest/intro/): Practical penetration-testing techniques, tools, and resources.
-- [Web Performance](https://hi120ki.github.io/docs/web-performance/intro/): Monitoring, analysis, and performance-tuning guidance for web services.
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/): Production checklist for sandbox isolation, network egress allowlists, short-lived credentials, observability, and prompt filtering.
+- [Google Cloud Model Armor Evaluator Guide](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/): Filtering LLM inputs and outputs against prompt injection, jailbreaks, malicious URLs, and sensitive data leakage.
+- [Local MCP Server Security on Deployment](https://hi120ki.github.io/docs/ai-security/local-mcp-security/): Access management, containerized execution, and SHA-256 digest pinning for local MCP servers.
+- [Short-Lived OpenAI API Access Key](https://hi120ki.github.io/docs/ai-security/short-lived-key/): Issuing temporary OpenAI API keys via Google OAuth2 and OIDC authentication.
+- [AI Penetration Testing](https://hi120ki.github.io/docs/ai-pentest/intro/): Penetration testing techniques and endpoint discovery for AI and LLM applications.
+- [AI & LLM Endpoint Reconnaissance](https://hi120ki.github.io/docs/ai-pentest/recon/): Discovering AI/LLM and MCP API endpoints with ffuf and a framework-specific directory wordlist.
+- [Cloud Security](https://hi120ki.github.io/docs/cloud-security/intro/): Notes on cloud security architecture and cross-platform workload identity federation.
+- [GitHub Security](https://hi120ki.github.io/docs/github-security/intro/): Security controls and practices for GitHub organizations, KMS-backed GitHub Apps, and Custom Property rulesets.
+- [Penetration Testing](https://hi120ki.github.io/docs/pentest/intro/): Practical penetration-testing techniques, privilege escalation cheatsheets, tools, and OSCP resources.
+- [Web Performance](https://hi120ki.github.io/docs/web-performance/intro/): Monitoring, log analysis, and system/middleware tuning guidance for web services.
 
 ## 2026 Blog Posts
 
@@ -21,9 +27,15 @@ The canonical links below point to the English site. Japanese translations are a
 - [Action Items for Agent Platform Security](https://hi120ki.github.io/blog/posts/20260223/): Concrete controls for sandboxing, networks, credentials, permissions, and auditability on agent platforms.
 - [AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/): Industry-wide AI security challenges and practical action items for 2026.
 
+## 2025 Blog Posts
+
+- [Weaponize the MCP - OAuth Phishing and Mitigations](https://hi120ki.github.io/blog/posts/20251123/): Analysis of OAuth consent phishing via unauthenticated Dynamic Client Registration in MCP and mitigations using Client ID Metadata Documents.
+- [MCP Authentication and Authorization: Current State and Future](https://hi120ki.github.io/blog/posts/20250728/): Enterprise MCP authorization challenges, the confused deputy problem, ID-JAG, and Okta Cross App Access.
+
 ## Optional
 
 - [Blog](https://hi120ki.github.io/blog/): Complete archive of technical articles.
 - [Japanese site](https://hi120ki.github.io/ja/): Japanese documentation and translated articles.
 - [GitHub profile](https://github.com/hi120ki): Open-source projects and source repositories.
 - [Sitemap](https://hi120ki.github.io/sitemap.xml): Complete index of public English URLs.
+- Plain-text Markdown companion files are served at `<page-path>.md` (for example, `https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist.md`) for documentation and blog pages.

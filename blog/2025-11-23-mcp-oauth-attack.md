@@ -3,6 +3,14 @@ title: "Weaponize the MCP - OAuth Phishing and Mitigations"
 description: "Unauthenticated dynamic client registration gives attackers an anonymous way to register OAuth clients for consent phishing that passkeys and PKCE don't stop. Covers mitigations for authorization server operators and the move to Client ID Metadata Documents."
 authors: [hi120ki]
 tags: [AI, Security, MCP, OAuth]
+keywords:
+  [
+    MCP OAuth phishing,
+    Dynamic Client Registration,
+    Client ID Metadata Documents,
+    consent phishing,
+    Model Context Protocol security,
+  ]
 slug: posts/20251123
 image: /img/2025-11-23/ogp.png
 ---

@@ -1,5 +1,9 @@
 ---
 sidebar_position: 1
+title: AI Security Documentation
+description: "Practical guides and checklists for securing LLMs and AI agents, including local MCP server hardening, short-lived API keys, Google Cloud Model Armor, and agent platform isolation."
+keywords:
+  [AI security, LLM security, AI agent security, MCP security, Model Armor]
 ---
 
 # AI Security

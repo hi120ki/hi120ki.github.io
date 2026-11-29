@@ -1,5 +1,16 @@
 ---
 sidebar_position: 2
+title: Web Performance Checklist & Operations
+description: "Step-by-step operational checklist and deployment script template for web performance contests and production incident tuning across SSH, Nginx, MySQL, and Go."
+keywords:
+  [
+    web performance checklist,
+    ISUCON operations,
+    deploy script,
+    Nginx,
+    MySQL,
+    pprof,
+  ]
 ---
 
 # Checklist & Operations

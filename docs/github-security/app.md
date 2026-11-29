@@ -1,5 +1,15 @@
 ---
 sidebar_position: 2
+title: Securing a GitHub App Private Key with Google Cloud KMS
+description: "Protect GitHub App RSA private keys using Google Cloud KMS hardware isolation, IAM roles/cloudkms.signer access controls, and Cloud Audit Logs."
+keywords:
+  [
+    GitHub App security,
+    Google Cloud KMS,
+    JWT signing,
+    private key protection,
+    cloudkms.signer,
+  ]
 ---
 
 # Securing a GitHub App Private Key with KMS

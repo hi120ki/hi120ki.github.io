@@ -3,6 +3,14 @@ title: "MCPのOAuth Phishingへの悪用と対策"
 description: "MCPが推奨する認証なしDynamic Client Registrationは、審査のないOAuthクライアント登録を許しOAuth Phishingの起点になります。正規ドメイン起点でパスキーもPKCEも効かず、スコープ制限・Callback URLの監視・Client ID Metadata Documentsへの移行で軽減します。"
 authors: [hi120ki]
 tags: [AI, Security, MCP, OAuth]
+keywords:
+  [
+    MCP OAuth Phishing,
+    Dynamic Client Registration,
+    Client ID Metadata Documents,
+    OAuth 同意フィッシング,
+    MCP セキュリティ,
+  ]
 slug: posts/20251123
 image: /img/2025-11-23/ogp.png
 ---

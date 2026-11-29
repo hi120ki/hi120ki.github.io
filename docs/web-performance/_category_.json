@@ -1,5 +1,8 @@
 {
   "label": "Web Performance",
   "position": 9,
-  "link": { "type": "generated-index" }
+  "link": {
+    "type": "generated-index",
+    "description": "Web performance engineering and ISUCON tuning guides covering checklists, kernel/database tuning, monitoring, and log analysis."
+  }
 }

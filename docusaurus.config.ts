@@ -6,7 +6,7 @@ import type * as Preset from "@docusaurus/preset-classic";
 
 const config: Config = {
   title: "hi120ki",
-  tagline: "hi120ki's blog",
+  tagline: "AI & Platform Security Engineering Notes and Technical Articles",
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
@@ -22,7 +22,87 @@ const config: Config = {
   trailingSlash: true,
 
   onBrokenLinks: "throw",
-  onBrokenMarkdownLinks: "warn",
+
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: "warn",
+    },
+  },
+
+  future: {
+    v4: {
+      removeLegacyPostBuildHeadAttribute: true,
+      useCssCascadeLayers: true,
+      siteStorageNamespacing: true,
+      fasterByDefault: false,
+      mdx1CompatDisabledByDefault: false,
+    },
+  },
+
+  clientModules: ["./src/clientModules/copyPageAnalytics.ts"],
+
+  headTags: [
+    {
+      tagName: "link",
+      attributes: {
+        rel: "alternate",
+        type: "text/plain",
+        href: "https://hi120ki.github.io/llms.txt",
+        title: "LLMs.txt",
+      },
+    },
+    {
+      tagName: "script",
+      attributes: {
+        type: "application/ld+json",
+      },
+      innerHTML: JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://hi120ki.github.io/#website",
+            url: "https://hi120ki.github.io/",
+            name: "hi120ki",
+            description:
+              "Security engineering documentation and technical articles about AI security, cloud security, GitHub security, penetration testing, and web performance.",
+            inLanguage: ["en", "ja"],
+            publisher: {
+              "@id": "https://hi120ki.github.io/#person",
+            },
+          },
+          {
+            "@type": "Person",
+            "@id": "https://hi120ki.github.io/#person",
+            name: "Hiroki Akamatsu",
+            alternateName: "hi120ki",
+            jobTitle: "AI & Platform Security Engineer",
+            worksFor: {
+              "@type": "Organization",
+              name: "Mercari, Inc.",
+            },
+            url: "https://hi120ki.github.io/",
+            image: "https://hi120ki.github.io/img/logo.png",
+            sameAs: [
+              "https://github.com/hi120ki",
+              "https://www.linkedin.com/in/hi120ki",
+              "https://x.com/hi120ki",
+              "https://speakerdeck.com/hi120ki",
+            ],
+            knowsAbout: [
+              "AI Security",
+              "LLM Security",
+              "AI Agent Security",
+              "Model Context Protocol (MCP)",
+              "Cloud Security",
+              "GitHub Security",
+              "Penetration Testing",
+            ],
+          },
+        ],
+      }),
+    },
+  ],
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
@@ -45,6 +125,9 @@ const config: Config = {
           //  "https://github.com/facebook/docusaurus/tree/main/packages/create-docusaurus/templates/shared/",
         },
         blog: {
+          blogTitle: "hi120ki Blog — AI & Platform Security",
+          blogDescription:
+            "Technical articles on AI security, agent platform architecture, MCP authentication, cloud security, and penetration testing by Hiroki Akamatsu (hi120ki).",
           showReadingTime: true,
           showLastUpdateTime: true,
           feedOptions: {
@@ -62,6 +145,20 @@ const config: Config = {
         },
         sitemap: {
           lastmod: "date",
+          changefreq: null,
+          priority: null,
+          ignorePatterns: [
+            "/blog/tags/**",
+            "/ja/blog/tags/**",
+            "/blog/page/**",
+            "/ja/blog/page/**",
+            "/blog/authors/**",
+            "/ja/blog/authors/**",
+            "/blog/archive/**",
+            "/ja/blog/archive/**",
+            // Exclude untranslated fallback docs under /ja/docs/ until Japanese translations exist
+            "/ja/docs/**",
+          ],
         },
         theme: {
           customCss: "./src/css/custom.css",
@@ -80,13 +177,22 @@ const config: Config = {
       {
         enabledActions: ["copy", "view"],
         placement: "auto",
+        generateMarkdownRoutes: true,
       },
     ],
   ],
 
   themeConfig: {
     // Replace with your project's social card
-    image: "img/docusaurus-social-card.jpg",
+    image: "img/logo.png",
+    metadata: [
+      {
+        name: "keywords",
+        content:
+          "AI security, LLM security, AI agent security, MCP security, cloud security, GitHub security, penetration testing, hi120ki, Hiroki Akamatsu",
+      },
+      { name: "author", content: "Hiroki Akamatsu (hi120ki)" },
+    ],
     navbar: {
       title: "hi120ki",
       logo: {
@@ -143,6 +249,10 @@ const config: Config = {
             {
               label: "AI Security",
               to: "/docs/ai-security/intro",
+            },
+            {
+              label: "AI Penetration",
+              to: "/docs/ai-pentest/intro",
             },
             {
               label: "Cloud Security",

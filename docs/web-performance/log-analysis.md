@@ -1,5 +1,9 @@
 ---
 sidebar_position: 5
+title: Web Performance Log Analysis Tools (alp & pt-query-digest)
+description: "Analyze Nginx LTSV access logs with alp, profile MySQL slow queries with pt-query-digest, and automate notifications with slackcat."
+keywords:
+  [alp, pt-query-digest, Nginx access log, MySQL slow query, log analysis]
 ---
 
 # Log Analysis Tools

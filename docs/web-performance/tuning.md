@@ -1,5 +1,9 @@
 ---
 sidebar_position: 3
+title: System & Middleware Tuning (Linux, MySQL, Nginx, Redis)
+description: "Kernel sysctl parameters, systemd LimitNOFILE settings, and performance tuning configurations for MySQL, Nginx, and Redis on Ubuntu."
+keywords:
+  [Linux kernel tuning, MySQL tuning, Nginx tuning, Redis, sysctl, LimitNOFILE]
 ---
 
 # System & Middleware Tuning

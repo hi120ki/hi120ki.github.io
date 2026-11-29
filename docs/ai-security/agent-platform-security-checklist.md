@@ -1,5 +1,17 @@
 ---
 sidebar_position: 5
+title: Agent Platform Security Checklist
+description: "Production security checklist for AI agent platforms (Claude Agent SDK, OpenClaw): sandbox isolation, egress allowlists, short-lived credentials, observability, prompt filtering, and supply chain controls."
+keywords:
+  [
+    AI agent security,
+    agent platform checklist,
+    Claude Agent SDK,
+    OpenClaw,
+    sandbox isolation,
+    egress allowlist,
+    prompt filtering,
+  ]
 ---
 
 # Agent Platform Security Checklist
@@ -7,6 +19,19 @@ sidebar_position: 5
 Modern AI agents built on frameworks like Claude Agent SDK and OpenClaw require broad access to the file system, shell, and network by default. Running these agents in production demands a dedicated execution platform with strong security controls. This checklist helps Agent Platform builders systematically verify that their platform addresses the key security concerns.
 
 Each section provides a checklist item, why it matters, and a concrete recommendation for what to do.
+
+## Summary of Control Domains
+
+| Domain                   | Core Objective                   | Key Controls                                                      |
+| ------------------------ | -------------------------------- | ----------------------------------------------------------------- |
+| 1. Sandbox Isolation     | Contain blast radius per session | Ephemeral microVMs/containers, read-only rootfs, non-root         |
+| 2. Network Controls      | Prevent data exfiltration        | Domain egress allowlists, HTTP forward proxy inspection           |
+| 3. Credential Management | Eliminate static secret leakage  | Least privilege, short-lived tokens, proxy-injected secrets       |
+| 4. Observability         | Enable detection and forensics   | Audit logging of tool calls, file edits, network, and prompts     |
+| 5. Prompt Filtering      | Defend against prompt injection  | Input/output guardrails on external and untrusted content         |
+| 6. Shared LLM Memory     | Prevent cross-user poisoning     | Tenant isolation and provenance verification for memory stores    |
+| 7. Supply Chain Security | Verify agent tools and skills    | Version pinning, trusted registries, skill/MCP review             |
+| 8. Platform Access       | Protect control-plane boundaries | Strong authN/authZ and separation between control and data planes |
 
 ## 1. Sandbox Isolation
 
