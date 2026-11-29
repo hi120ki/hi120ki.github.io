@@ -168,4 +168,7 @@ A kill switch is not a silver bullet. It is the next move once the basic securit
 ## References
 
 - [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [Action Items for Agent Platform Security](https://hi120ki.github.io/blog/posts/20260223/)
+- [How Secure Are Claude Managed Agents?](https://hi120ki.github.io/blog/posts/20260413/)
+- [Google Cloud Model Armor Evaluator Guide](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/)
 - [Inference hooks](https://claude.com/blog/claude-enterprise-inference-hooks)

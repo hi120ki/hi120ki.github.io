@@ -205,7 +205,7 @@ The biggest risk in organizational AI solution usage is the unintentional leakag
 
 Specifically, this includes migration from old MCP server implementations to official Remote MCP servers, and stopping plaintext authentication information storage in `~/.mcp-auth/` from using the connection conversion tool [mcp-remote](https://github.com/geelen/mcp-remote). These can be achieved through file auditing on endpoint devices and [MCP server allowlist management via MCP registry](https://github.blog/changelog/2025-11-18-internal-mcp-registry-and-allowlist-controls-for-vs-code-stable-in-public-preview/).
 
-Additionally, recently, VSCode-derived Code Editors with AI agents like [Antigravity](https://antigravity.google/) have newly emerged in addition to [Cursor](https://cursor.com). When deploying these, in addition to organizational license management, setting [profile management](https://code.visualstudio.com/docs/setup/enterprise) ([Cursor](https://cursor.com/docs/enterprise/deployment-patterns)) supported by VSCode is recommended.
+Additionally, recently, VSCode-derived Code Editors with AI agents like [Antigravity](https://antigravity.google/) have newly emerged in addition to [Cursor](https://cursor.com). When deploying these, in addition to organizational license management, setting [profile management](https://code.visualstudio.com/docs/setup/enterprise) ([Cursor](https://cursor.com/docs/enterprise/deployment-patterns)) supported by VSCode is recommended (for an example of organization-wide MDM distribution of coding agent security settings, see [Claude Code Organization Settings (Speaker Deck)](https://speakerdeck.com/hi120ki/claude-code-organization-settings)).
 
 ### Investigation and Deployment of New AI Security Services
 

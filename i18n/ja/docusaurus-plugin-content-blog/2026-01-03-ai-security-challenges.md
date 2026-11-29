@@ -205,7 +205,7 @@ AI Agentが複数のデータソースやサービスへのアクセス権を取
 
 具体的には、古い実装のMCPサーバーから公式のRemote MCPサーバーへの移行や、MCP接続方法を変換するツール[mcp-remote](https://github.com/geelen/mcp-remote)の使用による`~/.mcp-auth/`への平文での認証情報保存の停止などが挙げられます。これらはエンドポイント端末でのファイル監査や[MCP registryによるMCPサーバーの許可リスト管理](https://github.blog/changelog/2025-11-18-internal-mcp-registry-and-allowlist-controls-for-vs-code-stable-in-public-preview/)で実現可能です。
 
-また最近は[Cursor](https://cursor.com/ja)に加えて[Antigravity](https://antigravity.google/)などのAI Agentを搭載したVSCode派生のCode Editorが新たに登場しています。これらを導入する場合、ライセンスの組織管理はもちろん、VSCodeでサポートされている[プロファイル管理](https://code.visualstudio.com/docs/setup/enterprise)([Cursor](https://cursor.com/ja/docs/enterprise/deployment-patterns))の設定が推奨されます。
+また最近は[Cursor](https://cursor.com/ja)に加えて[Antigravity](https://antigravity.google/)などのAI Agentを搭載したVSCode派生のCode Editorが新たに登場しています。これらを導入する場合、ライセンスの組織管理はもちろん、VSCodeでサポートされている[プロファイル管理](https://code.visualstudio.com/docs/setup/enterprise)([Cursor](https://cursor.com/ja/docs/enterprise/deployment-patterns))の設定が推奨されます(組織全体へのMDM配布例については[メルカリのClaude Codeセキュリティ設定の組織配布戦略 (Speaker Deck)](https://speakerdeck.com/hi120ki/claude-code-organization-settings)も参考にしてください)。
 
 ### 新規AI Securityサービスの調査と導入
 
