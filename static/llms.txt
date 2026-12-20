@@ -20,6 +20,7 @@ The canonical links below point to the English site. Japanese translations are a
 
 ## 2026 Blog Posts
 
+- [Workload Identity Federation for OpenAI and Anthropic with Terraform](https://hi120ki.github.io/blog/posts/20261220/) — Configure GitHub Actions for Terraform and use a Google Cloud service account for keyless inference with both providers.
 - [Designing and Operating an Agent Kill Switch](https://hi120ki.github.io/blog/posts/20260809/): How to design, trigger, and operate kill switches for AI agents without treating them as a security silver bullet.
 - [AI Security Action Items for the Second Half of 2026](https://hi120ki.github.io/blog/posts/20260701/): Prioritized actions for agent identity, authorization, tool permissions, sandboxing, and monitoring.
 - [4 Insights from My First Year as an AI Security Engineer](https://hi120ki.github.io/blog/posts/20260524/): Lessons about AI security engineering, agent architecture, standards, and risk management.
