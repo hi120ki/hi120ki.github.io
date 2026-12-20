@@ -3,7 +3,6 @@ title: Terraformで設定するOpenAIとAnthropicのWorkload Identity Federation
 authors: [hi120ki]
 tags: [AI, Security, GitHub]
 slug: posts/20261220
-draft: true
 ---
 
 # Terraformで設定するOpenAIとAnthropicのWorkload Identity Federation
