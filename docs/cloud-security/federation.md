@@ -44,6 +44,13 @@ In the following sections, we will provide step-by-step guides for setting up cr
 
 > **TBD (Content will be added in the future)**
 
+For a CloudFormation example of updating the GitHub Actions OIDC provider configuration for AWS IAM roles, see [GitHub ActionsでIAM Roleを使うときのOIDC issuer変更 (Japanese blog post)](https://hi120ki.github.io/blog/posts/20211018/).
+
 ## Accessing Google Cloud Resources from GitHub Actions
 
 > **TBD (Content will be added in the future)**
+
+## Related Guides
+
+- [Short-Lived OpenAI API Access Key](https://hi120ki.github.io/docs/ai-security/short-lived-key/): Issuing temporary API keys using Google OAuth2/OIDC authentication.
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/): Applying Workload Identity and short-lived credentials to AI agent platforms.

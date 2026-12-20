@@ -93,4 +93,5 @@ Outputs:
 
 ## 参考
 
-[https://twitter.com/toricls/status/1445990439060836355?s=20](https://twitter.com/toricls/status/1445990439060836355?s=20)
+- [https://twitter.com/toricls/status/1445990439060836355?s=20](https://twitter.com/toricls/status/1445990439060836355?s=20)
+- [Cross-Platform Cloud Identity Federation (Docs)](https://hi120ki.github.io/docs/cloud-security/federation/)

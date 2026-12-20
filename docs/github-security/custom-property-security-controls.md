@@ -155,3 +155,5 @@ This approach transforms GitHub repository security from reactive manual process
 - [Repository Custom Properties GA and Ruleset Improvements](https://github.blog/changelog/2024-02-14-repository-custom-properties-ga-and-ruleset-improvements/)
 - [hi120ki/gh-custom-property-manager](https://github.com/hi120ki/gh-custom-property-manager)
 - [REST API endpoints for custom properties](https://docs.github.com/en/rest/repos/custom-properties?apiVersion=2022-11-28)
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/): Enforcing Branch Rulesets to ensure recoverability when coding agents modify repositories.
+- [Action Items for Agent Platform Security](https://hi120ki.github.io/blog/posts/20260223/): Background on recoverability and repository protection for remote coding agents.

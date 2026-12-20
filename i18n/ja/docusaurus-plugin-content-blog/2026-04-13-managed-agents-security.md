@@ -216,7 +216,7 @@ OAuth認証の場合、トークンはCredential Vaultに保管されます。Cl
 
 ## セキュリティ評価
 
-自分が2月に書いた「[エージェントプラットフォームに必要なセキュリティ対策まとめ](https://hi120ki.github.io/blog/posts/20260223/)」の評価フレームワークをベースに、Managed Agentsのセキュリティを項目ごとに評価していきます。
+自分が2月に書いた「[Agent Platformに必要なセキュリティ対策まとめ](https://hi120ki.github.io/ja/blog/posts/20260223/)」（あわせて実装チェックリストとして[Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)も公開しています）の評価フレームワークをベースに、Managed Agentsのセキュリティを項目ごとに評価していきます。
 
 ### サンドボックス
 
@@ -289,7 +289,7 @@ Managed Agentsのセッション履歴は詳細です。
 
 ### プロンプトフィルタリング
 
-Prompt InjectionやAgent Goal Hijacking（エージェントのゴールを乗っ取る攻撃）への対策として、入出力の両方をModel Armorのような検査機でフィルタリングしたいところです。
+Prompt InjectionやAgent Goal Hijacking（エージェントのゴールを乗っ取る攻撃）への対策として、入出力の両方を[Model Armor](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/)のような検査機でフィルタリングしたいところです。
 
 OWASP Top 10 for Agentic Applications 2026では、Prompt Injectionに代わってAgent Goal Hijackingが主要な脅威として挙げられるようになりました。エージェントとのやりとりの中に不正な命令を埋め込むことで、エージェントの目的を書き換える攻撃です。
 
@@ -380,7 +380,7 @@ Claude Consoleの管理画面をエンドユーザーに直接触らせるべき
 
 1. ユーザーがGoogle Cloud IAP（Identity-Aware Proxy）で認証される。IAPはGoogle Cloudが提供するアプリケーションレベルの認証基盤で、ユーザーの識別がリクエストに対して透過的に行われる
 2. 認証されたユーザーに対して、画面にNotion、Slack、GitHub、Atlassianなどサービスごとのボタンが表示される
-3. ユーザーがボタンを押すとOAuthフローが開始される。裏側ではMCPサーバーのDynamic Client Registration（DCR）によるOAuthクライアントの自動登録や、事前に生成されたOAuthクライアントが使われている
+3. ユーザーがボタンを押すとOAuthフローが開始される。裏側ではMCPサーバーの[Dynamic Client Registration（DCR）](https://hi120ki.github.io/ja/blog/posts/20250728/)によるOAuthクライアントの自動登録や、事前に生成されたOAuthクライアントが使われている
 4. OAuthフロー完了後、取得したアクセストークンとリフレッシュトークンがAnthropic SDKを経由してCredential Vault APIに自動格納される。このとき、VaultのdisplayNameにはIAPで取得したユーザー識別子が使われ、ユーザーとVaultの対応づけが確保される
 5. エージェントのセッション作成時に、利用ユーザーを特定し、そのユーザーに対応するVaultをCredential Vault APIから検索して `vault_ids` に指定する
 
@@ -404,6 +404,8 @@ AnthropicのCredential Vault APIはToken Vaultの保管庫としては十分に�
 
 これらのエージェント活用に必要な周辺機能が公式に揃っていくことを強く望んでいます。このオープンソースプロジェクトがManaged Agents活用の一助になれば嬉しいです。
 
+なお、ユーザーごとのOAuth同意フローを省きながら組織全体でMCP連携の認証認可を管理する動きとして、その後Claude EnterpriseでOkta Cross-App Access（Enterprise-Managed Authorization）のサポートが始まりました。この進展は「[2026年後半のAI Securityでやるべきこと](https://hi120ki.github.io/ja/blog/posts/20260701/)」で扱っています。また基本対策を超えた緊急停止の設計については「[エージェントキルスイッチの設計と運用](https://hi120ki.github.io/ja/blog/posts/20260809/)」にまとめています。
+
 ## 参考
 
 - [Scaling Managed Agents: Decoupling the brain from the hands - Anthropic Engineering Blog](https://www.anthropic.com/engineering/managed-agents)
@@ -412,5 +414,7 @@ AnthropicのCredential Vault APIはToken Vaultの保管庫としては十分に�
 - [Cloud environment setup - Claude Platform Docs](https://platform.claude.com/docs/en/managed-agents/environments)
 - [Tools - Claude Platform Docs](https://platform.claude.com/docs/en/managed-agents/tools)
 - [Authenticate with vaults - Claude Platform Docs](https://platform.claude.com/docs/en/managed-agents/vaults)
-- [エージェントプラットフォームに必要なセキュリティ対策まとめ - hi120ki blog](https://hi120ki.github.io/ja/blog/posts/20260223/)
+- [Agent Platformに必要なセキュリティ対策まとめ - hi120ki blog](https://hi120ki.github.io/ja/blog/posts/20260223/)
+- [Agent Platform Security Checklist - hi120ki docs](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [Google Cloud Model Armor Evaluator Guide - hi120ki docs](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/)
 - [@claudeai - Managed Agents announcement](https://x.com/claudeai/status/2041927687460024721)

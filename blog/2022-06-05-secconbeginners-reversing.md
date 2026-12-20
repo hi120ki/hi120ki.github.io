@@ -427,3 +427,5 @@ forループを回しながらXORなどでエンコードしていますが、�
 pcapファイルから暗号化キーは`rgUAvvyfyApNPEYg`であることが分かるのでCyberChefを使い、RC4を指定して復号するとフラグ`ctf4b{rans0mw4re_1s_v4ry_dan9er0u3_s0_b4_c4refu1}`が取得できます。
 
 [CyberChef](<https://gchq.github.io/CyberChef/#recipe=From_Hex('%5C%5Cx')RC4(%7B'option':'Latin1','string':'rgUAvvyfyApNPEYg'%7D,'Latin1','Latin1')&input=XHgyYlx4YTlceGYzXHg2Zlx4YTJceDJlXHhjZFx4ZjNceDc4XHhjY1x4YjdceGEwXHhkZVx4NmRceGIxXHhkNFx4MjRceDNjXHg4YVx4ODlceGEzXHhjZVx4YWJceDMwXHg3Zlx4YzJceGI5XHgwY1x4YjlceGY0XHhlN1x4ZGFceDI1XHhjZFx4ZmNceDRlXHhjN1x4OWVceDdlXHg0M1x4MmJceDNiXHhkY1x4MDlceDgwXHg5Nlx4OTVceGY2XHg3Nlx4MTA>)
+
+> Ghidraの使い方やReversingの基礎については[Reversing基礎編 / Basics of Reversing - SECCON Beginners Live 2022 (Speaker Deck)](https://speakerdeck.com/hi120ki/basics-of-reversing-seccon-beginners-live-2022)も参考にしてください。

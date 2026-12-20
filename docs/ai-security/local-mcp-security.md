@@ -80,12 +80,7 @@ To ensure the integrity of the Local MCP Server, it is important to use a hashed
   "mcpServers": {
     "vertex-ai-search": {
       "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "ghcr.io/hi120ki/mcp-vertex-ai-search-ts-stdio:latest"
-      ]
+      "args": ["run", "-i", "--rm", "ghcr.io/hi120ki/mcp-vertex-ai-search-ts-stdio:latest"]
     }
   }
 }
@@ -108,3 +103,7 @@ At the same time, it’s worth recognizing that immediately upgrading to the lat
 - [Base Protocol - Authorization](https://modelcontextprotocol.io/specification/2025-03-26/basic/authorization)
 - [Understanding and mitigating security risks in MCP implementations](https://techcommunity.microsoft.com/blog/microsoft-security-blog/understanding-and-mitigating-security-risks-in-mcp-implementations/4404667)
 - [MCP Is a Security Nightmare — Here’s How the Agent Security Framework Fixes It](https://medium.com/data-science-collective/mcp-is-a-security-nightmare-heres-how-the-agent-security-framework-fixes-it-fd419fdfaf4e)
+- [MCP Authentication and Authorization: State & Future](https://hi120ki.github.io/blog/posts/20250728/)
+- [Weaponize the MCP - OAuth Phishing and Mitigations](https://hi120ki.github.io/blog/posts/20251123/)
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [MCP Authentication and Authorization - MCP Meetup Tokyo 2025 (Speaker Deck)](https://speakerdeck.com/hi120ki/mcp-authorization)

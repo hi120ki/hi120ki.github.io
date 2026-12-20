@@ -130,3 +130,10 @@ image: /img/2026-05-24/ogp.png
 今回はAIという技術領域の中でも、とくにSecurity for AIに絞って述べましたが、これらはほかの技術領域にも当てはまると考えています。脆弱性診断のAI化、SOCのAI化、クラウドのインフラ管理のAI化など、既存のセキュリティ領域でも技術的な進展は続いています。
 
 ここで紹介した考え方はAIに限らず、ほかの領域にも適用できるはずです。ぜひ参考にしていただき、より多くの方が安全なサービスの提供と、そのサービスを安全に利用できる環境づくりに取り組めることを願っています。
+
+## 関連資料・記事
+
+- [全社エージェント活用を加速するメルカリのAIセキュリティ&ガバナンス実践 (Speaker Deck)](https://speakerdeck.com/hi120ki/mercari-ai-security-conference-2026)
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [2026年のAI Securityの挑戦](https://hi120ki.github.io/ja/blog/posts/20260103/)
+- [2026年後半のAI Securityでやるべきこと](https://hi120ki.github.io/ja/blog/posts/20260701/)

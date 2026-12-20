@@ -17,9 +17,9 @@ keywords:
 
 ## Introduction
 
-As AI applications become increasingly integrated into business-critical systems, the need for robust security measures has never been more urgent. Large Language Models (LLMs) and generative AI systems face unique security challenges that traditional security tools cannot address. Google Cloud Model Armor emerges as a specialized solution designed to protect AI applications from malicious inputs, prevent sensitive data leakage, and ensure responsible AI practices.
+Google Cloud Model Armor is a managed security service that screens LLM inputs and outputs for prompt injection, jailbreaking, malicious URLs, unsafe content, and sensitive data exposure (via Cloud Sensitive Data Protection). Traditional perimeter firewalls and static regex rules cannot reliably evaluate natural-language instructions or model responses.
 
-This article explores Model Armor's comprehensive security framework, its critical role in LLM security, and provides practical insights into implementation and benefits through real-world application analysis.
+This guide covers Model Armor's bidirectional filtering architecture, filter categories, and a hands-on Go gRPC + web evaluator ([hi120ki/model-armor-evaluator](https://github.com/hi120ki/model-armor-evaluator)). Because prompt filtering alone cannot block every sophisticated attack, pair Model Armor with the platform-level controls in the [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/).
 
 ## The LLM Security Challenge
 
@@ -229,13 +229,17 @@ if sanitizationResult.FilterMatchState == modelarmorpb.FilterMatchState_MATCH_FO
 }
 ```
 
+### Operational Considerations and Limitations
+
+- **False-positive tuning and non-English coverage**: Strict detection thresholds frequently block legitimate prompts, while relaxing thresholds increases false negatives; detection accuracy can also vary for non-English attacks. Use separate Model Armor templates across development, staging, and production and tune per-category confidence levels against real traffic ([AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/#prompt-guardrail-tuning-and-low-cost-deployment-support)).
+- **Centralized proxy deployment**: Integrating and tuning templates separately inside every AI agent creates operational overhead. Where possible, enforce Model Armor at a shared LLM proxy layer (such as LiteLLM Guardrails) so policies and audit logs are managed centrally.
+- **Defense in depth for tool-using agents**: Model Armor evaluates text inputs and outputs—it does not inspect arbitrary file artifacts or shell execution side effects, and some hosted agent platforms expose hooks for input filtering without an equivalent output-filtering API ([How Secure Are Claude Managed Agents?](https://hi120ki.github.io/blog/posts/20260413/)). Combine prompt filtering with sandbox isolation, network egress allowlists, and credential isolation as outlined in the [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/).
+
 ## Conclusion
 
-Google Cloud Model Armor represents a significant advancement in AI security, addressing the unique challenges posed by modern LLM applications. By providing comprehensive protection against prompt injection, jailbreaking, sensitive data exposure, and content safety violations, Model Armor enables organizations to deploy AI systems confidently and responsibly.
+Google Cloud Model Armor provides configurable input and output sanitization for prompt injection, jailbreaks, malicious URLs, sensitive data leakage, and content safety categories through reusable templates. Paired with a Go service or shared LLM proxy, teams can introduce baseline LLM guardrails with consistent audit logging.
 
-The service's flexible architecture, multi-language support, and integration capabilities make it suitable for various deployment scenarios, from startup applications to enterprise-scale systems. Through template-based configuration and comprehensive monitoring, organizations can implement security policies that balance protection with functionality.
-
-However, at present, Google Cloud Model Armor only accepts text input, and applying it to tool calling in modern AI agents requires additional effort on the user side. For example, when dealing with malicious file outputs or the execution of attack commands, it is important to note that additional implementations are necessary, and these countermeasures must be addressed accordingly.
+Because Model Armor only inspects text and behaves like a WAF against determined attackers, treat it as one layer in a defense-in-depth architecture alongside sandboxed execution, least-privilege tool permissions, and network controls.
 
 ## References
 
@@ -243,3 +247,6 @@ However, at present, Google Cloud Model Armor only accepts text input, and apply
 - [Create and Manage Model Armor Templates](https://cloud.google.com/security-command-center/docs/manage-model-armor-templates)
 - [Sanitize Prompts and Responses](https://cloud.google.com/security-command-center/docs/sanitize-prompts-responses)
 - [Model Armor Evaluator - Go Implementation Example](https://github.com/hi120ki/model-armor-evaluator)
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/)
+- [How Secure Are Claude Managed Agents?](https://hi120ki.github.io/blog/posts/20260413/)

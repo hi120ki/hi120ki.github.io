@@ -23,7 +23,7 @@ Whether you are preparing for certifications, working on professional projects, 
 
 ## What You'll Find
 
-- [**AI Security**](./ai-security/intro.md): Notes and resources on securing AI/ML systems, including keyless authentication and best practices (to be expanded).
+- [**AI Security**](./ai-security/intro.md): Practical guides and checklists for securing LLMs and AI agents, including local MCP server hardening, short-lived API keys, Model Armor, and agent platform isolation.
 - [**AI Penetration**](./ai-pentest/intro.md): Penetration testing techniques for AI and LLM applications, including endpoint discovery, wordlists, and model fingerprinting.
 - [**Cloud Security**](./cloud-security/intro.md): Strategies for securing cloud environments, including federation, organization policy, and token management.
 - [**GitHub Security**](./github-security/intro.md): Best practices and tools for securing GitHub repositories and applications.
@@ -36,3 +36,7 @@ Whether you are preparing for certifications, working on professional projects, 
 - Checklists and operational tips are provided for contest preparation, daily work, and troubleshooting.
 - Where possible, links to official documentation, community resources, and example configurations are included.
 - Some sections are under construction and will be updated with more content over time.
+
+## Technical Blog
+
+For timely security analyses, architecture reviews, and follow-up articles that complement these reference guides, visit the [Blog](https://hi120ki.github.io/blog/) (also available in Japanese at the [Japanese Blog](https://hi120ki.github.io/ja/blog/)).

@@ -209,15 +209,15 @@ The permissions granted to an AI agent must follow the principle of least privil
 
 You should also assume that the AI agent will perform all possible actions within its granted permissions. For resources affected by update and delete operations, you need to confirm that those resources can be recovered. In particular, for third party services like knowledge management and ticket management, the service's own features may not be able to recover data lost due to AI agent actions. In such cases, you need to separately store the state of resources before the AI agent takes action.
 
-For actions that are fundamentally not recoverable, such as sending external emails, you should implement Human in the Loop to require human confirmation. When changes can indirectly affect production services, as with source code repositories, you should configure Branch Rulesets to prevent direct changes to the default branch and make PR reviews mandatory.
+For actions that are fundamentally not recoverable, such as sending external emails, you should implement Human in the Loop to require human confirmation. When changes can indirectly affect production services, as with source code repositories, you should configure Branch Rulesets to prevent direct changes to the default branch and make PR reviews mandatory (see [GitHub Custom Property Based Security Controls](https://hi120ki.github.io/docs/github-security/custom-property-security-controls/) for enforcing rulesets across repositories).
 
 ### 3.2 Short Lived Credentials
 
 Access to knowledge management services, ticket management services, and source code repositories usually requires API keys. However, if these API keys are valid for a long time and get leaked, the impact extends over a long period. The common countermeasure is to make credentials short lived.
 
-A widely used approach is to obtain short lived credentials based on OIDC tokens through mechanisms like Workload Identity. For example, an AI agent running on Cloud Run with an assigned service account can generate an OIDC token, obtain an access token for an AWS role, and operate AWS resources.
+A widely used approach is to obtain short lived credentials based on OIDC tokens through mechanisms like Workload Identity (for a standalone example issuing temporary OpenAI API keys via OIDC, see [Short-Lived OpenAI API Access Key](https://hi120ki.github.io/docs/ai-security/short-lived-key/)). For example, an AI agent running on Cloud Run with an assigned service account can generate an OIDC token, obtain an access token for an AWS role, and operate AWS resources.
 
-Even without Workload Identity, using [GitHub App installation access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app) allows you to shorten the credential lifetime to one hour, for example.
+Even without Workload Identity, using [GitHub App installation access tokens](https://docs.github.com/en/apps/creating-github-apps/authenticating-with-a-github-app/generating-an-installation-access-token-for-a-github-app) allows you to shorten the credential lifetime to one hour, for example (and you can isolate the GitHub App's RSA private key in Cloud KMS following [Securing a GitHub App Private Key with KMS](https://hi120ki.github.io/docs/github-security/app/)).
 
 However, concerns remain even with short lived credentials. In [AI assisted cloud intrusion achieves admin access in 8 minutes](https://www.sysdig.com/blog/ai-assisted-cloud-intrusion-achieves-admin-access-in-8-minutes), a case is described where an attacker went from gaining initial access to a cloud environment to obtaining AWS account admin privileges in about 8 minutes with LLM assistance. With LLMs accelerating the speed of exploitation, simply making credentials short lived is not enough, and more advanced measures are needed.
 
@@ -263,7 +263,7 @@ On the other hand, runtime security tools like Falco often produce false positiv
 
 ## 5. Prompt Filtering
 
-Among general purpose Agent Platforms like [Gemini Enterprise](https://cloud.google.com/gemini-enterprise) and [AWS AgentCore](https://aws.amazon.com/bedrock/agentcore), a notable security feature is the ability to enable prompt filtering by default through [Model Armor](https://cloud.google.com/security/products/model-armor) and [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html). These services include capabilities for detecting phrases used in Prompt Injection attacks, dangerous phrases, and DLP features that identify personally identifiable information, and their adoption is spreading.
+Among general purpose Agent Platforms like [Gemini Enterprise](https://cloud.google.com/gemini-enterprise) and [AWS AgentCore](https://aws.amazon.com/bedrock/agentcore), a notable security feature is the ability to enable prompt filtering by default through [Model Armor](https://cloud.google.com/security/products/model-armor) (see the [Google Cloud Model Armor Evaluator Guide](https://hi120ki.github.io/docs/ai-security/model-armor-evaluator/) for a Go implementation example) and [Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html). These services include capabilities for detecting phrases used in Prompt Injection attacks, dangerous phrases, and DLP features that identify personally identifiable information, and their adoption is spreading.
 
 The Prompt Injection attacks that these services aim to prevent are cited as the biggest risk when using LLMs. However, the trend in attacks against AI agents is shifting from [OWASP Top 10 for LLM 2025](https://genai.owasp.org/llm-top-10/) toward [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/).
 
@@ -281,7 +281,7 @@ Therefore, LLM memory requires precise namespace separation, enforced isolation 
 
 ## 7. Supply Chain Security
 
-Because these Agent Platforms handle significant permissions, it is also necessary to strengthen the security of the platform itself. In particular, to guard against supply chain attacks, fundamental measures are required: verifying the components you use (AI agent frameworks, MCP servers, and Agent Skills), pinning versions and performing regular updates, making configuration file areas read only, and preventing configuration files from carrying over to different sessions.
+Because these Agent Platforms handle significant permissions, it is also necessary to strengthen the security of the platform itself. In particular, to guard against supply chain attacks, fundamental measures are required: verifying the components you use (AI agent frameworks, MCP servers, and Agent Skills), pinning versions and performing regular updates (see [Local MCP Server Security on Deployment](https://hi120ki.github.io/docs/ai-security/local-mcp-security/) for SHA-256 digest pinning on MCP containers), making configuration file areas read only, and preventing configuration files from carrying over to different sessions.
 
 ## 8. Access Management for AI Agents
 
@@ -299,3 +299,8 @@ As AI agents become smarter, the speed of failures increases. And when multiple 
 
 - [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
 - [AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/)
+- [How Secure Are Claude Managed Agents?](https://hi120ki.github.io/blog/posts/20260413/)
+- [Designing and Operating an Agent Kill Switch](https://hi120ki.github.io/blog/posts/20260809/)
+- [Mercari’s AI Security and Governance Practices for Accelerating Company-Wide Agent Adoption (Speaker Deck)](https://speakerdeck.com/hi120ki/mercari-ai-security-conference-2026)
+- [Barriers to Safe Devin Adoption and Automation (Speaker Deck)](https://speakerdeck.com/hi120ki/devin-agent-harness-token-management)
+- [Enabling AI Usage at Mercari with Secure Devin Management (Speaker Deck)](https://speakerdeck.com/hi120ki/secure-devin-management)

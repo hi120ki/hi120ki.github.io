@@ -128,3 +128,10 @@ This was a somewhat abstract article, but I have shared the 4 insights I value t
 This time I focused on Security for AI inside the broader AI field. However, I believe these ideas also apply to other technical areas. Technical progress continues in existing security areas as well, such as the use of AI in vulnerability assessment, SOC, and cloud infrastructure management.
 
 The ideas introduced here are not limited to AI. They should apply to other fields as well. I hope this article will be useful, and that more people can work on providing safe services and on building environments where those services can be used safely.
+
+## Related Talks and Articles
+
+- [Mercari’s AI Security and Governance Practices for Accelerating Company-Wide Agent Adoption (Speaker Deck)](https://speakerdeck.com/hi120ki/mercari-ai-security-conference-2026)
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/)
+- [AI Security Action Items for the Second Half of 2026](https://hi120ki.github.io/blog/posts/20260701/)

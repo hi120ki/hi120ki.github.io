@@ -3,14 +3,7 @@ sidebar_position: 3
 title: Short-Lived OpenAI API Access Key
 description: "Replace static OpenAI API keys with on-demand, short-lived credentials issued via Google OAuth2 and OIDC authentication using OpenAI Key Server."
 keywords:
-  [
-    OpenAI API key,
-    short-lived credentials,
-    OIDC,
-    Google OAuth2,
-    OpenAI Key Server,
-    AI security,
-  ]
+  [OpenAI API key, short-lived credentials, OIDC, Google OAuth2, OpenAI Key Server, AI security]
 ---
 
 # Short-Lived OpenAI API Access Key
@@ -93,3 +86,6 @@ Refer to the README for a full list of variables and their defaults.
 
 - [OpenAI Key Server (GitHub)](https://github.com/hi120ki/openaikeyserver)
 - [OpenAI Platform Documentation](https://platform.openai.com/docs/api-reference/introduction)
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
+- [Cross-Platform Cloud Identity Federation](https://hi120ki.github.io/docs/cloud-security/federation/)
+- [AI Security Challenges in 2026](https://hi120ki.github.io/blog/posts/20260103/)

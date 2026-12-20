@@ -39,11 +39,11 @@ image: /img/2026-07-01/ogp.jpg
 
 ## Okta Cross-App Accessの本格導入とアクセスログの管理・監視
 
-2026年後半で最優先に取り組むべきなのが、[Okta Cross App Access(XAA)](https://www.okta.com/solutions/cross-app-access/)の本格導入です。年初の記事でも「大いに期待できる」と紹介しましたが、この半年で構想段階から、本番利用可能なサービスへと一気に進みました。
+2026年後半で最優先に取り組むべきなのが、[Okta Cross App Access(XAA)](https://www.okta.com/solutions/cross-app-access/)の本格導入です。年初の記事でも「大いに期待できる」と紹介しました（DCRの課題やID-JAGの仕組みの背景は[MCPの認証と認可の現在と未来](https://hi120ki.github.io/ja/blog/posts/20250728/)でも解説しています）が、この半年で構想段階から、本番利用可能なサービスへと一気に進みました。
 
 XAAはOAuthを拡張し、MCPの公式な認可拡張（Enterprise Managed Auth）としても組み込まれている、ベンダー中立のオープンプロトコルです（[Okta introduces Cross App Access](https://www.okta.com/newsroom/press-releases/okta-introduces-cross-app-access-to-help-secure-ai-agents-in-the/)）。従業員のIdentity管理に広く使われているOktaが各サービスへの認可を仲介し、AIエージェントがOktaのトークンと各サービスのアクセストークンを交換することで、サービスごとにOAuth認可フローを踏まずに済むようになります。2026年6月にはエコシステムが拡大し、Cloudflare、WorkOS、Stytch、Keycloakなど25以上の統合が発表されました（[Okta advances the industry standard for secure AI agent connections](https://www.okta.com/newsroom/press-releases/okta-announces-cross-app-access-partners/)）。
 
-そして注目すべきは、Anthropicがこれを採用したことです。OktaはClaude向けのfeatured identity providerとなり、Asana、Atlassian、Canva、Figma、Granola、Linear、Supabaseといった参加MCPプロバイダーへのアクセスを、Oktaで一元管理できるようになりました（[Okta becomes a featured identity provider powering secure AI agent connections for Claude](https://www.okta.com/newsroom/press-releases/okta-becomes-a-featured-identity-provider-powering-secure-ai-agent-connections-for-claude-enterprise/)）。AnthropicがMCPコネクタのenterprise-managed authorizationを提供開始し、IT管理者がOkta経由で組織全体のMCP連携をプロビジョニングすると、従業員はClaudeを初めて開いた時点で自動的にアクセスが付与される仕組みになりました（[Enterprise-Managed Authorization: Zero-touch OAuth for MCP](https://blog.modelcontextprotocol.io/posts/enterprise-managed-auth/)）。ユーザーごとの同意画面が不要という、まさに年初に期待していた世界が実現しています。
+そして注目すべきは、Anthropicがこれを採用したことです。OktaはClaude向けのfeatured identity providerとなり、Asana、Atlassian、Canvas、Figma、Granola、Linear、Supabaseといった参加MCPプロバイダーへのアクセスを、Oktaで一元管理できるようになりました（[Okta becomes a featured identity provider powering secure AI agent connections for Claude](https://www.okta.com/newsroom/press-releases/okta-becomes-a-featured-identity-provider-powering-secure-ai-agent-connections-for-claude-enterprise/)）。AnthropicがMCPコネクタのenterprise-managed authorizationを提供開始し、IT管理者がOkta経由で組織全体のMCP連携をプロビジョニングすると、従業員はClaudeを初めて開いた時点で自動的にアクセスが付与される仕組みになりました（[Enterprise-Managed Authorization: Zero-touch OAuth for MCP](https://blog.modelcontextprotocol.io/posts/enterprise-managed-auth/)）。ユーザーごとの同意画面が不要という、まさに年初に期待していた世界が実現しています。
 
 導入にあたって忘れてはいけないのが、ログの管理と監視です。XAAは、すべての接続が中央のIdentityポリシーを経由し、すべてのアクションがログに残ることを前提に設計されています。導入して満足するのではなく、このログを収集・監視し、どのエージェントがどのサービスにアクセスしたかを追える体制まで作って初めて意味があります。まずはXAAへの移行を進めつつ、ログの収集・監視の運用も並行して整えていくのが、後半の第一歩です。
 
@@ -79,7 +79,7 @@ MCPが普及して見えてきたのは、「設定ファイルで接続先を�
 
 隔離技術としては、Firecrackerに代表されるmicroVM（規制対象データにも耐える最も強い隔離）、gVisorのようなsyscallレベルのユーザー空間カーネル、軽量なV8 Isolatesの3つが、2026年の主流として定着しました（[How to sandbox AI agents in 2026: MicroVMs, gVisor & isolation strategies](https://northflank.com/blog/how-to-sandbox-ai-agents)）。重要なのは、通常のコンテナはエージェント型ワークロードの隔離境界として不十分だという共通認識ができたことです。OWASP、NVIDIA、Microsoftがいずれも、カーネルレベルのプロセス隔離、ネットワークegressのallowlist、設定ファイルへの書き込み保護、タスクごとのシークレット供給、もしくはMITM ProxyによるクレデンシャルのHTTPヘッダーインジェクションといった、同じコントロールへ収束しつつあります（[Best Code Execution Sandboxes for AI Agents in 2026](https://modal.com/resources/best-code-execution-sandboxes-ai-agents)）。
 
-今年後半に向けては、標準化されたコントロールを自組織のSandboxに落とし込み、テンプレート化して横展開するのが良いと考えています。E2BやDaytonaのような専用サービスはすでに広く使われており、必ずしもすべてを自前で作る必要はありません。隔離・リソース制限・ネットワーク制御・権限スコープ・監視を多層で組み合わせる多層防御を前提に、「どのエージェントもこのSandboxの上で様々な処理を行う」という一貫した標準を敷くことが必要です。
+今年後半に向けては、標準化されたコントロールを自組織のSandboxに落とし込み、テンプレート化して横展開するのが良いと考えています（ベースラインの整理には[Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)も使えます）。E2BやDaytonaのような専用サービスはすでに広く使われており、必ずしもすべてを自前で作る必要はありません。隔離・リソース制限・ネットワーク制御・権限スコープ・監視を多層で組み合わせる多層防御を前提に、「どのエージェントもこのSandboxの上で様々な処理を行う」という一貫した標準を敷くことが必要です。
 
 ## 監査ログと危険行動アラートの構築
 
@@ -103,7 +103,7 @@ EU AI Actの技術文書要件が公開され、AIBOMは避けて通れないも
 
 Shadow AIへの対応は、年初からの継続課題です。ある調査では、利用中のAIツールの多くがセキュリティ／ITの管理外にあり、AIの導入がガバナンスを大きくペースで上回っているとされています（[What is Shadow AI? Risks, Tools, and Best Practices for 2026](https://www.lasso.security/blog/what-is-shadow-ai)）。エンドポイント端末監視、ネットワークスキャン、OAuth連携のレビュー、申告調査を組み合わせ、組織内で実際に動いているAIを継続的に発見し、統合・可視化していくアプローチが現実的です（[Shadow AI and the Governance Gap](https://www.techloy.com/shadow-ai-and-the-governance-gap-the-quiet-tech-story-of-2026/)）。
 
-また、AIツールを安全に試すためのプロセス化も重要です。新しいツールは毎月のように入れ替わるため、個別対応ではなく「安全に試すための基盤」と「試したものを評価して許可する定型プロセス」をセットで持つことが求められます。ここで見落としがちなのが、エンジニアと非エンジニアでリスク低減の効き方が異なる点です。エンジニアは一定の技術的リテラシーを期待できますが、非エンジニアが使うAI SaaSやAI機能付きの業務ツールでは、ガイドラインや利用範囲の設定、データの扱いの明示といった別のアプローチが必要になります。この差分を意識しつつ、両方をカバーできるプロセスへ育てていくことが課題となるでしょう。
+また、AIツールを安全に試すためのプロセス化も重要です。新しいツールは毎月のように入れ替わるため、個別対応ではなく「安全に試すための基盤」と「試したものを評価して許可する定型プロセス」をセットで持つことが求められます。ここで見落としがちなのが、エンジニアと非エンジニアでリスク低減の効き方が異なる点です。エンジニアは一定の技術的リテラシーを期待できますが、非エンジニアが使うAI SaaSやAI機能付きの業務ツールでは、ガイドラインや利用範囲の設定、データの扱いの明示といった別のアプローチが必要になります（ロールに応じた設定配布の具体例は[メルカリのClaude Codeセキュリティ設定の組織配布戦略 (Speaker Deck)](https://speakerdeck.com/hi120ki/claude-code-organization-settings)を参照）。この差分を意識しつつ、両方をカバーできるプロセスへ育てていくことが課題となるでしょう。
 
 ## フロンティアモデルのサイバー能力向上への備え
 
@@ -125,5 +125,11 @@ AI Securityの取り組みは、基盤的で共通化しやすいものが多い
 
 - [2026年のAI Securityの挑戦](https://hi120ki.github.io/ja/blog/posts/20260103/)
 - [Agent Platformに必要なセキュリティ対策まとめ](https://hi120ki.github.io/ja/blog/posts/20260223/)
+- [Agent Platform Security Checklist](https://hi120ki.github.io/docs/ai-security/agent-platform-security-checklist/)
 - [Claude Managed Agentsはどこまで安全か？](https://hi120ki.github.io/ja/blog/posts/20260413/)
 - [AIセキュリティエンジニアが1年で得た4つの洞察](https://hi120ki.github.io/ja/blog/posts/20260524/)
+- [エージェントキルスイッチの設計と運用](https://hi120ki.github.io/ja/blog/posts/20260809/)
+- [AI & LLM Endpoint Reconnaissance](https://hi120ki.github.io/docs/ai-pentest/recon/)
+- [全社エージェント活用を加速するメルカリのAIセキュリティ&ガバナンス実践 (Speaker Deck)](https://speakerdeck.com/hi120ki/mercari-ai-security-conference-2026)
+- [メルカリのClaude Codeセキュリティ設定の組織配布戦略 (Speaker Deck)](https://speakerdeck.com/hi120ki/claude-code-organization-settings)
+- [Devinの安全な活用の壁と自動化 (Speaker Deck)](https://speakerdeck.com/hi120ki/devin-agent-harness-token-management)
