@@ -27,6 +27,8 @@ An inference API relies on proxies to route requests and stream responses back t
 
 In 2025, Google disclosed a vulnerability in Vertex AI ([GCP-2025-059 / CVE-2025-11915](https://cloud.google.com/vertex-ai/generative-ai/docs/security-bulletins)). An internal proxy serving third-party models mishandled `Expect: 100-continue`. As a result, the proxy could deliver a streamed response to the client that sent the next request. Even on a managed inference platform, a bug in an HTTP proxy can compromise tenant isolation.
 
+The [Inference Provider Desync Lab](https://github.com/hi120ki/inference-provider-desync-lab) uses a mock inference API written in Go to show how a proxy can send a stream to the wrong tenant when it reuses a backend connection. Both the HTTP/1.1 and HTTP/2 examples run locally without a model or an API key.
+
 Streaming accounts for a large share of inference API traffic. I'd ask the provider four questions.
 
 - Do the front-end proxy and the backend agree on how to interpret headers such as `Expect: 100-continue`, `Content-Length`, and `Transfer-Encoding`?

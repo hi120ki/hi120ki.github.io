@@ -27,6 +27,8 @@ LLM推論APIはデータを受け取って処理するだけでなく、通信�
 
 Vertex AIでは2025年に[GCP-2025-059 / CVE-2025-11915](https://cloud.google.com/vertex-ai/generative-ai/docs/security-bulletins)において、外部モデルをVertex AI経由で提供する構成で内部プロキシの`Expect: 100-continue`処理に不備があり、ストリーミング応答が後続リクエストへ誤配送され得る脆弱性が確認されました。マネージド基盤であってもプロキシ層の古典的な欠陥は残り得ます。
 
+[Inference Provider Desync Lab](https://github.com/hi120ki/inference-provider-desync-lab)では、プロキシがバックエンド接続を再利用した際にストリーミング応答が別のテナントに届く例をHTTP/1.1とHTTP/2で再現しています。Goで書いた模擬の推論APIがローカルで動作するため、モデルやAPIキーは不要です。
+
 LLM推論APIはストリーミング応答の処理が大半を占めるため、プロバイダーに対して次の点を確認することが推奨されます。
 
 - フロントプロキシとバックエンドで`Expect: 100-continue`・`Content-Length`・`Transfer-Encoding`などHTTP Desyncが発生し得るヘッダーの解釈が一致しているか
