@@ -4,6 +4,7 @@ description: "As AI agents take on more of software development and operations, 
 authors: [hi120ki]
 tags: [AI, Security, Agent]
 slug: posts/20261227
+image: /img/2026-12-27/ogp.jpg
 ---
 
 # Operator vs Foundation
