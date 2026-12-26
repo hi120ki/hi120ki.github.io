@@ -4,7 +4,7 @@ description: "Which endpoints honor zero data retention? Can tenants share a pro
 authors: [hi120ki]
 tags: [AI, Security, LLM]
 slug: posts/20261226
-image: /img/2026-12-26/ogp.png
+image: /img/2026-12-26/ogp.jpg
 ---
 
 # A Security Checklist for Choosing an LLM Inference Provider
@@ -14,6 +14,8 @@ A standard SaaS security review can miss some of the risks of LLM inference. Whe
 <!-- truncate -->
 
 **[→ 日本語版 / Japanese version](https://hi120ki.github.io/ja/blog/posts/20261226/)**
+
+![Ink painting of a small bird perched on one of several torii gates in a stream](/img/2026-12-26/header.webp)
 
 Much of that data is sensitive. In 2025 and 2026, a series of disclosures revealed vulnerabilities in inference infrastructure and gaps between what providers promised in their contracts and what their systems actually did. To assess the risk, you need to understand how a provider builds and operates its service.
 
