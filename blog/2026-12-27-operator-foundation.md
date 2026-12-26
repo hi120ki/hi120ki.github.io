@@ -15,6 +15,8 @@ In early 2026, people were talking about bringing Devin onto their teams as a ju
 
 **[→ 日本語版 / Japanese version](https://hi120ki.github.io/ja/blog/posts/20261227/)**
 
+![Black-and-white drawing of cranes and workers building a multilevel structure beneath the words “Operator vs Foundation”](/img/2026-12-27/header.webp)
+
 The idea is for people to decide what they want to build and where to take it, then hand that direction to agents for planning, implementation, testing, QA, deployment, release, and even the operational work that site reliability engineers (SREs) have traditionally handled. With today's frontier models, I think we can already automate implementation, testing, and QA if we give the agents a clear goal and enough context from design docs and meeting notes to understand why we chose that direction.
 
 I expect that trend to accelerate in 2027, with far fewer people doing the hands-on work at each step. More of us will kick off the process and monitor its progress, or work outside it to set standards and build the platforms it runs on.
