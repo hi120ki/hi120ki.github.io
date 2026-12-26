@@ -4,6 +4,7 @@ description: "I used Terraform and GitHub Actions to set up keyless inference fo
 authors: [hi120ki]
 tags: [AI, Security, GitHub]
 slug: posts/20261220
+image: /img/2026-12-20/ogp.png
 ---
 
 # Workload Identity Federation for OpenAI and Anthropic with Terraform
