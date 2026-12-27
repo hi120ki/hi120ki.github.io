@@ -114,7 +114,7 @@ const config: Config = {
 
   presets: [
     [
-      "classic",
+      "./src/presets/classicWithTextSitemap.ts",
       {
         docs: {
           sidebarPath: "./sidebars.ts",
