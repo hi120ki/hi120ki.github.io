@@ -10,7 +10,7 @@
 
 ## Build, Test, and Development Commands
 
-- `npm install` — install dependencies (Node 18+ required).
+- `npm install` — install dependencies (Node 20+ required, latest LTS recommended).
 - `npm run start` — dev server with hot reload at `http://localhost:3000`.
 - `npm run start:ja` — dev server using the Japanese locale.
 - `npm run build` — production build to `build/`; fails on broken links.
