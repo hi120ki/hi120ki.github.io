@@ -57,9 +57,6 @@ export default function MetadataWrapper(props: Props): ReactNode {
     <>
       <Metadata {...props} />
       <Head>
-        {isUntranslatedFallback && (
-          <meta name="robots" content="noindex, follow" />
-        )}
         <script type="application/ld+json">
           {JSON.stringify(techArticleSchema)}
         </script>
