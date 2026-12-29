@@ -15,6 +15,8 @@ In [a paper on automating code review](https://arxiv.org/html/2605.30208v2#S2.F1
 
 **[→ 日本語版 / Japanese version](https://hi120ki.github.io/ja/blog/posts/20261229/)**
 
+![“Building Security into a Software Factory” alongside a diagram showing where security checks fit into the development workflow](/img/2026-12-29/header.webp)
+
 import factory from "@site/static/img/2026-12-29/software-factory.webp";
 import factorySecurity from "@site/static/img/2026-12-29/software-factory-security.webp";
 

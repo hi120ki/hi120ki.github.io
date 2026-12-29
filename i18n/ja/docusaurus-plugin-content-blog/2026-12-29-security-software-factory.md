@@ -15,6 +15,8 @@ LLMの実装能力および自走力が上がったことで開発プロセス�
 
 **[→ English version](https://hi120ki.github.io/blog/posts/20261229/)**
 
+![左に「Building Security into a Software Factory」、右に開発の各工程とセキュリティ機能のつながりを示す図](/img/2026-12-29/header.webp)
+
 import factory from "@site/static/img/2026-12-29/software-factory.webp";
 import factorySecurity from "@site/static/img/2026-12-29/software-factory-security.webp";
 
