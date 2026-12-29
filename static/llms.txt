@@ -20,6 +20,7 @@ The canonical links below point to the English site. Japanese translations are a
 
 ## 2026 Blog Posts
 
+- [Building Security into a Software Factory](https://hi120ki.github.io/blog/posts/20261229/) — How AI agents can check security requirements before release and turn lessons from production incidents into coding guidance and regression tests.
 - [Operator vs Foundation](https://hi120ki.github.io/blog/posts/20261227/) — How AI agents change software delivery, security decisions, and the way engineers build expertise.
 - [A Security Checklist for Choosing an LLM Inference Provider](https://hi120ki.github.io/blog/posts/20261226/) — Questions to ask about tenant isolation, zero data retention, credential lifetimes, spending limits, and inference regions.
 - [Workload Identity Federation for OpenAI and Anthropic with Terraform](https://hi120ki.github.io/blog/posts/20261220/) — Configure GitHub Actions for Terraform and use a Google Cloud service account for keyless inference with both providers.
